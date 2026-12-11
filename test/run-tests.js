@@ -6751,7 +6751,11 @@ function makeStateStore() {
         // Review C1: a path that does not exist must NOT escape. These all resolve against the
         // first root and fail the lexical containment check, so they come back as "no such
         // file or folder inside the workspace" - never as a missing path outside it.
-        for (const evil of ['../evil.txt', '../../evil.txt', path.join(path.dirname(dir), 'evil.txt'), '..\\..\\evil.txt']) {
+        // The backslash form only escapes where "\" is a path separator (Windows); on Linux it is an ordinary file name.
+        const escapes = ['../evil.txt', '../../evil.txt', path.join(path.dirname(dir), 'evil.txt')];
+        if (path.sep === '\\')
+            escapes.push('..\\..\\evil.txt');
+        for (const evil of escapes) {
             const r = wt.resolveWorkspacePath(roots, evil);
             assert.ok(r.error && !r.missing, `an escaping path is refused, not returned as missing: ${evil} -> ${JSON.stringify(r)}`);
         }
