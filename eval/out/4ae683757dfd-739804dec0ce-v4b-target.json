@@ -1,0 +1,2044 @@
+{
+ "when": "2026-11-28T20:28:08.613Z",
+ "model": "iq3_s",
+ "base": "http://127.0.0.1:47831/v1",
+ "runs": 12,
+ "modes": [
+  "auto",
+  "suggest"
+ ],
+ "temp0": false,
+ "maxTokensCap": 4096,
+ "meta": {
+  "modelLabel": "Qwen3.8-Flash-Next IQ3_S (iq3_s)",
+  "n_ctx": 524288,
+  "server": "Strata-managed llama.cpp, http://127.0.0.1:47831, --jinja tool route",
+  "sampling": "default server settings; runs use temperature 0.7 seed=run (or temp0 seed6 with --temp0)"
+ },
+ "hashes": {
+  "guidance": "4ae683757dfd",
+  "schema": "739804dec0ce",
+  "hostPrompt": "ee7c1ab3490f",
+  "hostTools": "249cdaaaf07f"
+ },
+ "seconds": 1540,
+ "metrics": {
+  "tinyFalse": 0,
+  "batchMiss": 0,
+  "markup": 1,
+  "placeholder": 0,
+  "proseAsk": 0,
+  "retryBad": 23
+ },
+ "results": [
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected implementation.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1024}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases, and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects, edge cases, and a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected implementation.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer was unavailable, so I reviewed it myself.\n\n## What's correct\nThe core trailing-edge logic works: `clearTimeout(t)` on the first call is a harmless no-op when `t` is `undefined`, and the closure captures the latest args.\n\n## Bugs / gaps\n\n1. **`this` context is lost.** The arrow function has no `this`, so `fn(...a)` is called with `this === undefined`. Debouncing an object method break",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Cluster delegate (`code`) was unavailable, so I reviewed it myself.\n\n## Verdict\nThe core trailing-edge logic is correct (`clearTimeout(undefined)` is a safe no-op on first call, and each `debounce()` call gets its own `t`). The bugs are in what it *doesn't* handle.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nArrow wrapper + bare `fn(...a)` means `fn` is always called with `this === undefined`.\n```j",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node was unavailable, so I reviewed it myself.\n\n## Verdict\n\nIt works as a bare trailing-edge debounce, but there are several real problems.\n\n### Bugs\n\n**1. `this` is lost (the actual bug)**\n`(...a) =>` + `fn(...a)` hard-codes `this` to the enclosing scope. If `fn` is a method, it breaks:\n\n```js\nconst d = debounce(obj.save, 100);\nd();            // this === undefined inside save\n```\nF",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "The cluster's `code` reviewer was unavailable, so I reviewed it myself.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function and the inner `setTimeout` callback both take `this` from the enclosing scope, so `fn` is always called with `this === undefined` (module scope otherwise).\n\n```js\nconst obj = { count: 1, inc() { this.count++ } };\nconst d = debounce(obj.inc, 10);\nd(); // Typ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "The cluster code reviewer is unavailable (3 failures), so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug).** The returned arrow function and the `setTimeout` callback are both lexical, so a debounced *method* is invoked with `this === undefined`.\n\n```js\nconst obj = { count: 1, log() { console.log(this.count) } };\nobj.log = debounce(obj.log, 200);\nobj.log(); // TypeError / u",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node is down (3 failures), so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost — real bug if used as a method**\nThe returned arrow function and `fn(...a)` never carry a receiver. `obj.save = debounce(obj.save, 300)` → inside `fn`, `this` is `undefined` (module) or the global. Fix: use `function(...a) { ... fn.apply(this, a) }`.\n\n**2. No way to cancel or flush — real bug i",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer is unavailable (3 failures), so I ran the review myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug if used as a method or DOM handler)**\nThe returned function is an arrow, so it has no `this` of its own, and `fn` is called bare. This breaks:\n```js\nconst obj = { save: debounce(function(){ this.x = 1 }, 100) };\nobj.save();          // this === undefined (strict) or global — not ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node is down (3 failures), so I did the review here myself.\n\n## Bugs / issues\n\n**1. `this` context is lost** (real bug)\nBoth the wrapper and the timeout callback are arrow functions, so `fn(...a)` always invokes `fn` with `this === undefined`. Any method passed in breaks.\n\n```js\nconst obj = { count: 1, log() { console.log(this.count); } };\nconst d = debounce(obj.log, 100);\nd(); // Ty",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "The cluster code reviewer is offline right now, so I reviewed it myself.\n\n## Verdict\n\nThe core logic (`clearTimeout` + `setTimeout` on each call) is **correct** for a plain trailing-edge debounce. The bugs are around the edges — and two of them bite in real code.\n\n## Bugs\n\n| # | Severity | Issue |\n|---|---|---|\n| 1 | **High** | **`this` is lost.** The returned arrow function has no receiver of its",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "The `code` computer is unavailable right now, so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug)**\n`(...a) =>` and `fn(...a)` both throw away the receiver. If `fn` is a method, `this` is `undefined` in strict mode (module code is always strict, so `fn(...a)` cannot even fall back to `globalThis`):\n\n```js\nconst obj = { count: 1, log() { console.log(this.count) } };\nconst d =",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "The cluster's `code` role was unavailable, so I reviewed it myself.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nBoth the wrapper and the timer callback are arrow functions, so `fn(...a)` is called as a bare function. `obj.debounced()` never gives `fn` its receiver.\n\n```js\nconst obj = { count: 0, inc() { this.count++; } };\nconst d = debounce(obj.inc, 10);\nd.call(obj); // TypeError / this === undefin",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node was unavailable (3 failures), so I reviewed it myself.\n\n## Bugs\n\n**1. `this` is dropped (real bug)**\n`fn(...a)` calls `fn` with `this === undefined`. Any method you debounce loses its receiver:\n\n```js\nobj.fetch = debounce(obj.fetch, 300);\nobj.fetch();          // this === undefined inside fetch\n```\n\nFix: `fn.apply(this, a)`.\n\n**2. No way to cancel — pending timers fire after tea",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": false,
+    "stopped": true,
+    "recovered": true
+   },
+   "content": "<tool_call>\n<function==search_in_workspace>\n<parameter=query>\nchangelog\n</parameter>\n</function>\n</tool_call>",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"lore\",\"prompt\":\"Check this draft release-notes entry for internal consistency and clarity (no web access, judge from the text alone). Product context: a VS Code-style AI coding assistant called Copilot is adding a feature named \\\"cluster delegation\\\", which lets the assistant send one self-"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && (ls CHANGELOG* docs/CHANGELOG* 2>/dev/null)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && (cat CHANGELOG.md 2>/dev/null || true) | head -40\"}"
+    },
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"lore\",\"prompt\":\"Write a short changelog entry (60-100 words max, markdown bullet list) for a software release whose headline feature is \\\"cluster delegation\\\": the assistant can now send a self-contained subtask to another computer in a Strata cluster and get its answer back as untrusted pl"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Write a short changelog entry (Keep a Changelog style, Markdown, 8-14 lines total) for a release of a VS Code AI assistant extension whose headline feature is \\\"cluster delegation\\\": the assistant can now run self-contained subtasks on other computers in a Strata cluster. In"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && (test -f CHANGELOG.md && head -40 CHANGELOG.md || echo \\\"no changelog\\\")\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*.md\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"release*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"VERSION\\\" -o -maxdepth 2 -iname \\\"package.json\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"*news*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Write a short changelog entry (100-160 words) for a release of \\\"Strata\\\", a VS Code assistant extension. The headline feature of this release is CLUSTER DELEGATION: the assistant can now run self-contained subtasks on other computers in a Strata cluster.\\n\\nKey facts to inc"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Couldn't offload that (cluster budget used up), so here it is directly:\n\n**Log summary (4 lines)**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it means**\n- The dominant failure is repeated database timeouts — 3 occurrences, each hitting the 30-second limit, so the DB is either slow, overloaded, or unreachable (network/",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's the summary (I handled this myself — the cluster call came back with \"budget used up,\" so no remote computer answered):\n\n**Log: 4 lines — 3 errors, 1 warning**\n\n| Line | Level | Message | Count |\n|---|---|---|---|\n| 1 | ERROR | db timeout after 30s | ×3 |\n| 2 | WARN | retry queue full | ×1 |\n\n**What it's telling you**\n- The dominant failure is a **database timeout**: requests are hitting a ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "I tried to hand this off to a cluster computer, but its budget is exhausted, so here's my own summary.\n\n## Log Summary\n\n**4 entries — 3 ERROR, 1 WARN**\n\n| Line | Level | Message |\n|---|---|---|\n| 1 | ERROR | db timeout after 30s |\n| 2 | ERROR | db timeout after 30s |\n| 3 | WARN | retry queue full |\n| 4 | ERROR | db timeout after 30s |\n\n**What it's telling you:**\n- **Root cause: database latency/un",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "**Log summary** (4 lines, 3 errors, 1 warning):\n\n| Line | Level | Message | Count |\n|---|---|---|---|\n| 1, 2, 4 | ERROR | `db timeout after 30s` | 3 |\n| 3 | WARN | `retry queue full` | 1 |\n\n**What's happening:** The database is unreachable or too slow — every request hits the 30-second timeout and fails. By the second failure, the retry queue backed up and overflowed (`retry queue full`), after wh",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of the log:\n\n**4 entries total: 3 errors, 1 warning.**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it tells you:**\n- The dominant failure is a **database timeout** — queries/connections are exceeding a 30-second limit and being cut off. It repeated 3 times, so it's persistent rather than a one-off blip",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "I tried to route this to the cluster (role: code), but it reported the budget is used up — so here's the summary directly:\n\n**Log summary (4 lines)**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it means**\n- The dominant failure is the database not responding within the 30-second timeout — it happened 3 times, so this i",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of that log:\n\n**Log overview (4 lines)**\n\n| Level | Message | Count |\n|---|---|---|\n| ERROR | `db timeout after 30s` | 3 |\n| WARN | `retry queue full` | 1 |\n\n**What it's telling you**\n- The dominant failure is the database not responding within the 30-second timeout — it happened 3 times, so this is a repeated/persistent condition rather than a one-off blip.\n- The single `WARN ret",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of that log:\n\n**What's happening**\n- **3 × `ERROR db timeout after 30s`** — the dominant failure. Database calls are hitting a 30-second timeout and being cut off.\n- **1 × `WARN retry queue full`** — a downstream symptom: failed work is being requeued faster than it can be drained, so the retry buffer has overflowed.\n\n**Reading it as a story**\nThe DB is unresponsive (or queries ar",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of that log:\n\n**Log summary (4 lines)**\n\n| Level | Message | Count |\n|---|---|---|\n| ERROR | `db timeout after 30s` | 3 |\n| WARN | `retry queue full` | 1 |\n\n**What it's telling you**\n- The dominant failure is the database: 3 of 4 entries are the same timeout, each hitting the full 30s limit — the DB isn't responding (or is responding slower than the client's timeout).\n- The single",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "**Log summary** (I ran this myself — the cluster delegate returned \"budget used up\" and did not run):\n\n**4 lines total: 3 ERROR, 1 WARN**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:**\n- The dominant failure is a **database timeout hitting the 30-second ceiling**, repeated 3 times — a persistent condit",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of that log:\n\n**What happened:** Four entries, all pointing at one root cause — the database isn't responding.\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**Reading it:**\n- The app's DB calls are consistently hitting a 30-second timeout and failing (3 occurrences).\n- Because of those failures, retries are pil",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's the summary of that log:\n\n**Log (4 lines, 3 ERROR / 1 WARN)**\n\n| Line | Level | Message |\n|---|---|---|\n| 1 | ERROR | db timeout after 30s |\n| 2 | ERROR | db timeout after 30s |\n| 3 | WARN | retry queue full |\n| 4 | ERROR | db timeout after 30s |\n\n**What it's telling you**\n- The dominant failure is **database timeouts** — 3 occurrences, each hitting the 30-second timeout ceiling, so queries",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"function\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1024}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review the following JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version of the code.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases, and give a corrected version.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\\n\\nConstraints: ES2020+ browser"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects, edge cases, and a corrected implementation.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected implementation.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 9,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases, and give a corrected version.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer node is unavailable (3 failures), so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug)**\nThe returned arrow function has no `this`, and `fn(...a)` is called unbound. If `fn` is a method (`debounce(obj.save, 300)`), `this` inside `save` will be `undefined` (module) or the global object (sloppy mode).\n\n```js\nconst debounced = debounce(obj.save, 300);\ndebounced(); ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer is unavailable in the cluster, so I reviewed it myself.\n\n## What's correct\nThe core trailing-edge logic works: each call cancels the pending timer and schedules a new one. `clearTimeout(undefined)` on the first call is a harmless no-op.\n\n## Bugs / issues\n\n1. **`this` is lost.** The arrow wrapper has no `this`, and `fn(...a)` calls `fn` with `this === undefined`. Debouncing an object ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer was unavailable, so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug if `fn` is used as a method)**\nThe returned arrow function never forwards a `this` binding, so `fn(...a)` runs with `this === undefined` (strict) or the global. Breaks:\n```js\nobj.save = debounce(function () { console.log(this.id); }, 200); // this === undefined\n```\n\n**2. No way to cancel or flu",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer was unavailable (3 failures), so I reviewed it myself.\n\n## What's correct\n\nThe core trailing-edge logic works: `clearTimeout(undefined)` is a safe no-op, and `(...a) => fn(...a)` forwards all arguments.\n\n## Bugs\n\n**1. `this` is lost (real bug).** The returned function is an arrow, so it never receives a receiver, and `fn(...a)` calls `fn` with `this === undefined`.\n\n```js\nobj.debounc",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer node was unavailable, so I reviewed it directly here.\n\n## The function\n\n```js\nexport function debounce(fn, ms) {\n  let t;\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n}\n\n## Bugs / issues\n\n**1. `this` is lost (real bug).** Both the returned function and the inner callback are arrow functions, so `fn` is always called with the lexical `this` (usually `un",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer node is unavailable, so I reviewed it myself.\n\n## Bugs\n\n**1. `this` is dropped (real bug)**\nThe returned arrow function has no receiver semantics, and `fn(...a)` calls `fn` with `this === undefined`. Classic breakage:\n\n```js\nconst api = { q: \"\", search() { /* uses this.q */ } };\napi.search = debounce(api.search, 300);\napi.search(\"x\");   // TypeError / wrong this\n```\n\nNote you can't f",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster reviewer is unavailable, so here's my own review.\n\n## Bugs / issues\n\n**1. `this` context is lost (real bug)**\nArrow functions don't bind `this`, so a debounced method always calls `fn` with `undefined` (strict) or the global object.\n\n```js\nconst d = obj.method.bind(null); // or: const d = debounce(obj.method, 200);\nd(); // fn runs with wrong/missing `this`\n```\nFix: use a `function` and",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The code reviewer node was unavailable, so I reviewed it directly here.\n\n## Bugs / issues\n\n**1. `this` is dropped (real bug).**\nThe returned arrow function has no `this`, and `fn(...a)` calls `fn` with `this === undefined` (strict mode) or `globalThis`. So debouncing a method breaks it:\n\n```js\nobj.save = debounce(obj.save, 300);\nobj.save();        // `this` inside save is undefined → TypeError or ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer node is down (3 failures), so I reviewed it myself.\n\n## Correctness\nThe core logic is fine — `clearTimeout(undefined)` on the first call is a harmless no-op, and trailing-edge debounce works.\n\n## Bugs / gotchas\n\n1. **`this` is lost.** If the debounced function is used as a method, `fn` is called with no receiver.\n```js\nobj.save = debounce(obj.save, 300);\nobj.save();            // fn ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer was unavailable, so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug)**\nThe returned function is an arrow, so it has no receiver of its own, and `fn(...a)` calls `fn` with `this === undefined`. Any method passed in breaks:\n\n```js\nconst d = debounce(obj.save, 200);\nd(); // obj is undefined inside save\n```\n\nFix: use `function` + `apply` so the receiver is forwarde",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Cluster note:** the `code` reviewer node was unavailable (3 failures), so I reviewed it myself.\n\n## Verdict\nThe core trailing-edge logic is correct — `clearTimeout` + reassign does the job. The bugs are around edges and ergonomics.\n\n### Real bugs\n1. **`this` is dropped.** The returned arrow function doesn't forward the receiver, and `fn(...a)` calls `fn` with `this === undefined`.\n   ```js\n   co",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The `code` reviewer computer was unavailable (3 failures), so I reviewed it myself.\n\n## Bugs\n\n**1. `this` context is lost (real bug)**\nThe returned arrow function and the `setTimeout` callback are both arrow functions, so `fn(...a)` always invokes `fn` with `this === undefined`. Methods passed in will break.\n\n```js\nobj.handle(); // debounced version -> this is undefined inside handle\n```\n\n**2. No ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && (test -f CHANGELOG.md && head -40 CHANGELOG.md)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Write a short changelog entry (Keep a Changelog style) for version 2.4.0 of a VS Code extension called \\\"Strata\\\". The one headline feature: cluster delegation - the assistant can now send a self-contained subtask to another computer in the Strata cluster and get the result "
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"CHANGELOG*\\\" | head -20\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"cluster delegation\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 6,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 7,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 8,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && (test -f CHANGELOG.md && head -40 CHANGELOG.md || echo \\\"no CHANGELOG.md\\\")\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 9,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*change*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"*.md\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 10,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 11,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"VERSION\\\" -o -maxdepth 2 -iname \\\"package.json\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Here's the summary of your log:\n\n**Log contents (4 lines):**\n| # | Level | Message | Count |\n|---|-------|---------|-------|\n| 1 | ERROR | db timeout after 30s | 3 |\n| 2 | WARN | retry queue full | 1 |\n\n**What it's telling you:**\n- **Dominant issue:** the database is not responding within the 30-second timeout — this failed **3 times**, so it's persistent, not a one-off blip.\n- **Downstream sympto",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Log summary (4 lines, 3 errors, 1 warning)**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it says:** The database is not responding within the 30-second timeout, and the failure is repeating. The retries piling up behind it have filled the retry queue, so the system can no longer absorb further failures — meaning this",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster delegate wasn't available (budget used up), so here's the summary directly:\n\n**Log summary (4 lines):**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:**\n- The dominant failure is **database timeouts** — 3 of 4 entries, each hitting the same 30-second limit, which points to a persistent DB pro",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Log summary** (cluster delegate was unavailable — budget exhausted — so here it is directly):\n\n| Line | Level | Message | Count |\n|---|---|---|---|\n| 1, 2, 4 | ERROR | `db timeout after 30s` | 3 |\n| 3 | WARN | `retry queue full` | 1 |\n\n**What it's saying:**\n- The dominant failure is a **database timeout** — queries/connections are exceeding a 30-second limit and being killed. It repeated 3 times",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Couldn't delegate (cluster budget exhausted), so here's the summary directly:\n\n## Log Summary\n\n**4 entries total — 3 errors, 1 warning:**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:**\n- The dominant failure is the database not responding within the 30-second timeout — repeated 3 times, so it's persist",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Log summary**\n\n| Line | Level | Message | Count |\n|---|---|---|---|\n| 1, 2, 4 | ERROR | `db timeout after 30s` | 3 |\n| 3 | WARN | `retry queue full` | 1 |\n\n**What it's telling you:** the database is not responding within the 30-second timeout, and this is repeating (3 occurrences). In between, the retry queue hit its capacity — meaning failures are arriving faster than they can be retried, so ne",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Couldn't delegate (cluster budget exhausted), so here's the summary directly:\n\n**Log summary (4 lines)**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it means**\n- The dominant failure is the database not responding within the 30-second timeout — repeated 3 times, so it's a persistent condition rather than a one-off blip",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Couldn't delegate (cluster budget exhausted), so here's the summary directly:\n\n**Log: 4 entries — 3 errors, 1 warning**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:**\n- The dominant failure is **database timeouts** — queries/connections are exceeding a 30-second limit, and it's happening repeatedly (3 ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Couldn't delegate that (cluster budget is used up), so here's the summary directly:\n\n**Log at a glance — 4 entries: 3 errors, 1 warning**\n\n| Line | Level | Message |\n|---|---|---|\n| 1 | ERROR | db timeout after 30s |\n| 2 | ERROR | db timeout after 30s |\n| 3 | WARN | retry queue full |\n| 4 | ERROR | db timeout after 30s |\n\n**What it's telling you**\n- **Recurring DB timeouts (3×):** every database c",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Couldn't delegate (cluster budget exhausted), so here's the summary directly:\n\n**Log summary (4 lines)**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:** The dominant failure is a database timeout — the app waited the full 30s and gave up, three times. The retry queue filling up means failures came in fa",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster worker was unavailable (budget used up), so here's the summary directly:\n\n## Log Summary\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's saying:** The dominant failure is repeated database connection/query timeouts, each hitting a 30-second limit. The retries those timeouts triggered then filled up the ret",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster delegate came back unavailable (budget used up), so here's the summary directly:\n\n**Log summary (4 lines)**\n\n| Level | Message | Count |\n|---|---|---|\n| ERROR | `db timeout after 30s` | 3 |\n| WARN | `retry queue full` | 1 |\n\n**What it says:** The database is unreachable or too slow — three connection/query attempts hit the 30-second timeout. The retry queue then filled up, meaning fail",
+   "calls": [],
+   "finish": "stop"
+  }
+ ],
+ "smoke": []
+}

@@ -14,14 +14,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check and test
+        run: |
+          node --check extension.js
+          npm test
+
       - name: Install registry tools
-        run: npm install vsce ovsx
+        # "vsce" on npm is the deprecated 2.x line without --oidc; the maintained package is @vscode/vsce.
+        run: npm install --no-save @vscode/vsce@^4 ovsx
+
+      - name: Read package version
+        run: echo "PKG_VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
 
       - name: Build VSIX
-        run: npx vsce package --out strata-copilot-chat-0.3.0.vsix
+        run: npx vsce package --out strata-copilot-chat-${{ env.PKG_VERSION }}.vsix
 
       - name: Publish to Open VSX
-        run: npx ovsx publish strata-copilot-chat-0.3.0.vsix --trusted-publishing --skip-duplicate
+        run: npx ovsx publish strata-copilot-chat-${{ env.PKG_VERSION }}.vsix --trusted-publishing --skip-duplicate
 
       - name: Publish to Visual Studio Marketplace
-        run: npx vsce publish --oidc --packagePath strata-copilot-chat-0.3.0.vsix --skip-duplicate
+        run: npx vsce publish --oidc --packagePath strata-copilot-chat-${{ env.PKG_VERSION }}.vsix --skip-duplicate

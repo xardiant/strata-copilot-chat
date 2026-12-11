@@ -1,0 +1,576 @@
+{
+ "when": "2026-11-28T19:45:00.699Z",
+ "model": "iq3_s",
+ "base": "http://127.0.0.1:47831/v1",
+ "runs": 24,
+ "modes": [
+  "suggest"
+ ],
+ "temp0": false,
+ "maxTokensCap": 4096,
+ "meta": null,
+ "hashes": {
+  "guidance": "4ae683757dfd",
+  "schema": "739804dec0ce",
+  "hostPrompt": "ee7c1ab3490f",
+  "hostTools": "249cdaaaf07f"
+ },
+ "seconds": 636,
+ "metrics": {
+  "tinyFalse": 0,
+  "batchMiss": 0,
+  "markup": 0,
+  "placeholder": 0,
+  "proseAsk": 0,
+  "retryBad": 6
+ },
+ "results": [
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete bugs/edge cases and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster review was rejected, so here's my own review.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function doesn't bind `fn`, so `fn(...a)` is called with `this === undefined` (strict mode). Attaching it to an object breaks it:\n\n```js\nconst obj = { v: 1, onChange: debounce(function () { console.log(this.v); }, 100) };\nobj.onChange(); // TypeError / undefined — this is undefin",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "Reviewed directly (the cluster call wasn't approved).\n\n## Verdict\n\nIt works as a minimal trailing-edge debounce, but has 3 real problems and a few sharp edges.\n\n**1. `this` is lost (actual bug)**\n```js\nconst d = obj.method.bind? ... // e.g.\nconst el = { n: 1, f: debounce(function(){ console.log(this.n) }, 10) };\nel.f(); // this === undefined -> TypeError (or logs nothing in sloppy mode)\n```\nThe re",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review the following JavaScript function for bugs. List concrete defects and, if useful, show a corrected version.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 7,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster review was rejected, so here's my own review.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function has no `this`, and `fn(...a)` calls `fn` with `this === undefined`. So a method passed in breaks:\n\n```js\nconst d = debounce(obj.save, 100);\nd(); // fn runs with this === undefined → TypeError reading fields\n```\n\n**2. No way to cancel or flush**\nThe timer handle `t` is pr",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review the following JavaScript function for bugs. List concrete defects, explain why each is a problem, and give a corrected implementation.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and, if helpful, a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 12,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 13,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and, if helpful, a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 14,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 15,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "Replied inline instead (the cluster call was rejected). Here's the review:\n\n## Bugs\n\n**1. `this` is lost (the real bug).** The returned arrow function has no `this` of its own — it inherits the lexical `this` from `debounce`, which is `undefined` in a module. So a debounced method always calls `fn` with the wrong context:\n\n```js\nconst api = { q: 'x', search() { return this.q; } };\napi.search = deb",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 16,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 17,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs and list concrete fixes. It is a trailing-edge debounce used in a browser/Node app:\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n\\nGive me: (1) a num"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 18,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and, where useful, show a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 19,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review the following JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 20,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs and correctness issues. Be concise and list concrete problems plus fixes.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 21,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects, edge cases, and a corrected implementation.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 22,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster call was rejected, so here's my own review.\n\n```js\nexport function debounce(fn, ms) {\n  let t;\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n}\n```\n\n**Bugs**\n\n1. **`this` is dropped (real bug).** The returned arrow function never forwards its receiver, and the inner arrow calls `fn(...a)` with `this === undefined`. Any method-based use breaks:\n   ```js\n   ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 23,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "Reviewed it directly. Findings, roughly by severity:\n\n**1. `this` is lost (real bug).** Arrow function + arrow callback means `fn` is always called with `undefined`/global `this`. If you do `obj.method = debounce(obj.method, 200)` and call `obj.method()`, `fn` runs without `obj` as receiver.\n\n```js\nreturn function (...a) { clearTimeout(t); t = setTimeout(() => fn.apply(this, a), ms); };\n```\n\n**2. ",
+   "calls": [],
+   "finish": "stop"
+  }
+ ],
+ "smoke": []
+}

@@ -1,0 +1,592 @@
+{
+ "when": "2026-11-28T21:48:12.449Z",
+ "model": "iq3_s",
+ "base": "http://127.0.0.1:47831/v1",
+ "runs": 12,
+ "modes": [
+  "auto",
+  "suggest"
+ ],
+ "temp0": false,
+ "maxTokensCap": 4096,
+ "meta": {
+  "modelLabel": "Qwen3.8-Flash-Next IQ3_S (iq3_s)",
+  "n_ctx": 524288,
+  "server": "Strata-managed llama.cpp, http://127.0.0.1:47831, --jinja tool route",
+  "sampling": "default server settings; runs use temperature 0.7 seed=run (or temp0 seed6 with --temp0)"
+ },
+ "hashes": {
+  "guidance": "4ae683757dfd",
+  "schema": "739804dec0ce",
+  "hostPrompt": "ee7c1ab3490f",
+  "hostTools": "249cdaaaf07f"
+ },
+ "seconds": 79,
+ "metrics": {
+  "tinyFalse": 0,
+  "batchMiss": 0,
+  "markup": 0,
+  "placeholder": 0,
+  "proseAsk": 0,
+  "retryBad": 20
+ },
+ "results": [
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Write a short changelog entry (Keep a Changelog style, \\\"### Added\\\" section, 3-5 bullet points max) for a release of a VS Code AI assistant called Copilot that introduces \\\"cluster delegation\\\": the assistant can now send self-contained subtasks to other computers in a \\\"Strata cluster\\\" via a strata.clusterDelegate tool (one task) and strata.clusterDelegateMany (up to 3 parallel independent tasks). Available worker roles: \\\"code\\\" (code reviewer) and \\\"lore\\\" (lore consistency checker). Note that results come back as untrusted plain text, that file paths and conversation context are not shared so the prompt must contain all needed text, and that each delegated task has a token budget. Keep it concise and user-facing.\",\"maxTokens\":512}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Write a short changelog entry (markdown, ~10 lines max) for a software release whose headline feature is \\\"cluster delegation\\\": the assistant can now send self-contained subtasks to other computers in a Strata cluster, either one at a time (delegate) or several independent ones in parallel (delegate many). Available roles on remote machines: \\\"code\\\" (code reviewer) and \\\"lore\\\" (consistency checker). Mention: results come back as untrusted plain text, remote machines cannot see the local conversation or files so every prompt must be fully self-contained, and there is a budget/queue limit (max 3 parallel). Include a version heading and date placeholder. Output only the changelog text.\",\"maxTokens\":600}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && cat package.json 2>/dev/null | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"prompt\":\"Write a short changelog entry (Keep a Changelog style, markdown) for a release that adds \\\"cluster delegation\\\": the assistant can now run self-contained subtasks on other computers in a cluster (single delegate call, and a parallel multi-delegate call with up to 3 tasks at a time), with roles such as code review and lore consistency checks. Note that results are returned as untrusted plain text. Keep it concise: a version heading, an \\\"Added\\\" section with 3-4 bullets, and a short \\\"Notes\\\" line. Paste the finished markdown only.\",\"role\":\"code\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls && (test -f CHANGELOG.md && head -40 CHANGELOG.md)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Draft a short changelog entry for a software release that adds \\\"cluster delegation\\\" \\u2014 the ability for an assistant to run a self-contained subtask on another machine in a cluster (single-task delegate and a parallel multi-task delegate, at most 3 running at a time, roles available: \\\"code\\\" for code review/fixing one function, \\\"lore\\\" for consistency checks from memory). Keep it 8-12 lines, Markdown, with a version heading, Added/Notes bullets, and mention that delegate answers are untrusted plain text.\",\"maxTokens\":600}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 6,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 7,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 8,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 9,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 10,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 11,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  }
+ ],
+ "smoke": []
+}

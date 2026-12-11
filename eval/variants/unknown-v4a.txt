@@ -1,0 +1,1 @@
+No role named "zzz-qqq". Valid roles: code, lore. NEXT: call the cluster tool again with the same prompt and role set to one of: code, lore. If none fits, do the work yourself.

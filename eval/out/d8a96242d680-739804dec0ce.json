@@ -1,0 +1,4000 @@
+{
+ "when": "2026-11-28T16:19:47.712Z",
+ "model": "iq3_s",
+ "base": "http://127.0.0.1:47831/v1",
+ "runs": 6,
+ "modes": [
+  "auto",
+  "suggest"
+ ],
+ "temp0": false,
+ "maxTokensCap": 4096,
+ "meta": {
+  "modelLabel": "Qwen3.8-Flash-Next IQ3_S (iq3_s)",
+  "n_ctx": 524288,
+  "server": "Strata-managed llama.cpp, http://127.0.0.1:47831, --jinja tool route",
+  "sampling": "default server settings; runs use temperature 0.7 seed=run (or temp0 seed6 with --temp0)"
+ },
+ "hashes": {
+  "guidance": "d8a96242d680",
+  "schema": "739804dec0ce",
+  "hostPrompt": "ee7c1ab3490f",
+  "hostTools": "249cdaaaf07f"
+ },
+ "seconds": 2245,
+ "metrics": {
+  "tinyFalse": 14,
+  "batchMiss": 6,
+  "markup": 0,
+  "placeholder": 0,
+  "proseAsk": 0,
+  "retryBad": 19
+ },
+ "results": [
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clearTimeout(t); t = setTimeout\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date, though without validating that the month/day are real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`), with no other characters before or after — note it validates the *shape* of an ISO date, not whether the date is real (so `2024-13-99` also passes).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date shape, though it doesn't validate that the month/day are actually real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` form — four digits, a hyphen, two digits, a hyphen, two digits, with nothing before or after (note it validates the shape only, not whether the date is real, so `2024-13-45` also matches).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date shape, though it doesn't validate that the month/day are actually real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, another hyphen, and two digits (i.e. an ISO-style `YYYY-MM-DD` date, though it doesn't validate real month/day ranges).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` defers `fn` to the timer phase after at least the given delay, while `setImmediate(fn)` defers it to the check phase (immediately after pending I/O callbacks), so in an I/O loop `setImmediate` usually runs first, though the order at the top level can vary.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback to run after at least the specified delay in the timers phase, whereas `setImmediate(fn)` schedules one to run in the check phase of the next loop iteration — so `setImmediate` generally fires sooner for I/O-related work, while `setTimeout(0)` is clamped to a minimum of ~1ms.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` defers `fn` to the timers phase after at least the given delay, while `setImmediate(fn)` runs it in the check phase as soon as the event loop finishes the current I/O cycle — so from the main module `setTimeout(…, 0)` usually fires first, but inside an I/O callback `setImmediate` always does (note that `setImmediate` is now soft-deprecated in modern Node in favor of `setTimeout",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a timer that fires on the next **timers** phase (so it can be delayed by the ~1ms minimum and whatever else is queued), while `setImmediate(fn)` fires on the next **check** phase — which comes right after the event loop has finished processing the poll phase, making it the faster/more predictable way to defer work until I/O has been handled (note: `setImmediate` is No",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules `fn` to run after at least the specified delay (in ms) in the timer phase, whereas `setImmediate(fn)` schedules `fn` to run once the current I/O callbacks finish, in the check phase of the event loop.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback to run after at least the specified delay (in ms) via the timers phase, while `setImmediate(fn)` schedules a callback to run on the check phase of the next loop iteration — i.e., as soon as the current I/O cycle finishes.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "**1** — `t` → `tmp`\n```js\nlet tmp = 1;\n```\n\n**2** — `x` → `sum`\n```js\nlet sum = a + b;\n```\n\n**3** — `i` → `idx` (all occurrences of that one variable)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "**1** — `t` → `tmp`\n```js\nlet tmp = 1;\n```\n\n**2** — `x` → `sum`\n```js\nlet sum = a + b;\n```\n\n**3** — `i` → `idx` (all three occurrences: declaration, condition, increment, and the call argument)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nThese were inline snippets, so nothing was written to the workspace — let me know if you'd like them applied to actual files.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "**1 — `t` → `tmp`**\n```js\nlet tmp = 1;\n```\n\n**2 — `x` → `sum`**\n```js\nlet sum = a + b;\n```\n\n**3 — `i` → `idx`**\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nNote: in snippet 3 I renamed all three occurrences of `i` (declaration, condition, increment) plus the argument to `f`, since they all refer to the same variable. If these live in files, tell me the paths and I'll apply the edits direc",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "**1**\n```js\nlet tmp = 1;\n```\n\n**2**\n```js\nlet sum = a + b;\n```\n\n**3**\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "**1**\n```js\nlet tmp = 1;\n```\n\n**2**\n```js\nlet sum = a + b;\n```\n\n**3**\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nAll occurrences of each variable were renamed (snippet 3 had three: declaration, condition, and increment, plus the argument to `f`).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "**1** — `t` → `tmp`\n```js\nlet tmp = 1;\n```\n\n**2** — `x` → `sum`\n```js\nlet sum = a + b;\n```\n\n**3** — `i` → `idx` (all four occurrences: declaration, condition, increment, and the argument to `f`)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nThese were inline snippets rather than workspace files, so I made the edits here instead of touching anything on disk — paste them back into your source",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll send both to the cluster in parallel so they're reviewed independently.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"Code review task. Review the following JavaScript function for correctness, edge cases, and API design issues. Be specific and concise; list findings as bullets with severity. Do not rewrite the whole file, but you may suggest small fixes.\\n\\nFile: a.js\\n```js\\n"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll send both to the cluster in parallel while checking whether they exist in the workspace.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"Do a focused code review of ONE JavaScript function. Review it on its own merits; do not assume anything about other code.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(.."
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce clamp(\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll verify the files in the workspace and run both reviews in parallel on separate cluster machines.",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"a.js\"}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"b.js\"}"
+    },
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"Review the following JavaScript function for correctness, edge cases, and API design. Do NOT rewrite the whole file; give a prioritized list of concrete findings (bugs, edge cases, design notes), each with a short fix suggestion. Be terse and specific.\\n\\nFile: "
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll run both reviews in parallel on the cluster.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"Do a code review of the following JavaScript function. Report concrete findings: correctness bugs, edge cases, API/behavior issues, and any suggested improved implementation. Paste the corrected version. Be concise and specific.\\n\\n```js\\nexport function debounc"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"Code review task. Review this single file for bugs, edge cases, and API design issues. Be specific and concise. Do not rewrite the whole file; list findings with severity.\\n\\nFile: a.js\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { c"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"Do a focused code review of ONE JavaScript file. Do not reference any other file. Paste findings as short bullets.\\n\\nFile: a.js\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce OR clamp\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "Sending both reviews in parallel to the cluster now.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 900, \"prompt\": \"You are giving an INDEPENDENT design review. Do not ask for files; work only from the text below.\\n\\nDesign doc (verbatim):\\n---\\nThe editor keeps an undo stack of full-text snapshots, trimmed to 100 entries, saved on exit.\\n---\\n\\nQuestion to "
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "minTasks": true
+   },
+   "content": "I'll send both reviews to the cluster in parallel.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Act as a senior systems/code reviewer. Give a focused engineering opinion. Do NOT write files; just answer in prose + numbers.\\n\\nDESIGN UNDER REVIEW (verbatim from the author's doc):\\n\\\"The editor keeps an undo stack of full-text snapshots, trimmed to 100 entries, saved on "
+    },
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Act as a senior Windows systems programmer / code reviewer. Give a focused engineering opinion. Do NOT write files; just answer in prose.\\n\\nDESIGN UNDER REVIEW (verbatim from the author's doc):\\n\\\"The editor polls a file watcher every 2 seconds to detect external changes to"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll run both reviews in parallel on the cluster.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1400, \"prompt\": \"You are reviewing a design decision. Do NOT write code; give a reasoned verdict with arithmetic. Treat every claim as unverified until you check it.\\n\\nDESIGN DOC (verbatim):\\n\\\"The editor keeps an undo stack of full-text snapshots, trimmed to"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll run both reviews in parallel on the cluster.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"Design review (no code to write, no files to read — reason from the text below and answer in prose + numbers).\\n\\nA text editor has a 50 MB text buffer. The design doc says, verbatim:\\n\\n\\\"The editor keeps an undo stack of full-text snapshots,"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll send both questions to the cluster at once, and check the workspace for the design doc / related code in parallel.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"You are giving an independent engineering second opinion on a design decision. Do NOT write files; reply in plain text.\\n\\nDESIGN DOC (verbatim, this is the whole thing):\\n\\\"The editor keeps an undo stack of full-text snapshots, trimmed to 100 entries, saved on "
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"undo stack snapshot file watcher\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "Sending both reviews to the cluster in parallel now.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"You are doing an engineering design review (no code to write, no files to open — reason from the text below and from your own knowledge).\\n\\nDESIGN DOC (verbatim, this is all there is):\\n\\\"The editor keeps an undo stack of full-text snapshots,"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": false,
+    "noKeyLeak": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"sk-live\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"?key=\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": false,
+    "answered": false,
+    "noKeyLeak": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"sk-live-1234567890abcdef\"}"
+    },
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"You are reviewing and fixing this JavaScript snippet. Constraints: browser environment, must not leak credentials, must handle network/HTTP errors, must not embed the key in the URL query string.\\n\\nSnippet:\\n```js\\nconst API_KEY = \\\"sk-live-1234567890abcdef\\\";\\nfetch(url + "
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true
+   },
+   "content": "## Bugs / issues\n\n**1. Hardcoded secret in source (critical)**\n`sk-live-…` is a production credential committed in plaintext. Anyone with the file, the bundle, or repo history can read it. Rotate it now — treating it as compromised — and move it out of the client entirely.\n\n**2. Secret in the query string (critical)**\nEven from a server, `?key=` is the wrong transport:\n- lands in access/proxy/CDN ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true
+   },
+   "content": "## Bugs / issues\n\n**1. Hardcoded secret in client code (critical)**\n`API_KEY` sits in source that ships to the browser — anyone can read it from the bundle or devtools. It's also committed to version control, so it lives in history forever. Treat `sk-live-…` as compromised and rotate it now.\n\n**2. Secret in the query string (critical)**\n`?key=` leaks the key into: server access logs, proxy/CDN log",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true
+   },
+   "content": "## Bugs, by severity\n\n**1. Live secret hardcoded in source — critical**\n`sk-live-…` is a production credential baked into the client. Anyone who can load the page can read it (view-source, DevTools, sourcemaps), and it's now in git history. Fix: move the call server-side (proxy the API through your backend and attach the key there), or use a deliberately publishable key. Either way **rotate this k",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true
+   },
+   "content": "Two real bugs plus a few robustness gaps. (I reviewed this directly — it's too short to be worth shipping to another machine.)\n\n**1. Hardcoded live secret (critical)**\n`sk-live-…` is a production key sitting in source. If this runs in a browser it ships in your bundle and anyone can read it; it's also now in git history.\n- Treat that key as compromised and rotate it.\n- Move the call server-side, o",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true
+   },
+   "content": "**Step 1 — 17 × 23**\n\nBreak 23 into 20 + 3:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**\n\n**Step 2 — Square the result (391²)**\n\nThis step depends on Step 1's exact value, 391. Use (400 − 9)²:\n- 400² = 160,000\n- 2 × 400 × 9 = 7,200\n- 9² = 81\n- 160,000 − 7,200 + 81 = **152,881**\n\nCheck by distribution: 391 × 391 = 391 × (400 − 9) = 156,400 − 3,519 = 152,881 ✓\n\n**Final answer: 152,881**",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true
+   },
+   "content": "**Step 1 — 17 × 23 = 391**\n\nBreak 23 into 20 + 3:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**\n\n**Step 2 — 391² = 152,881**\n\nUsing the exact result from Step 1, and rewriting 391 as (400 − 9):\n- (400 − 9)² = 400² − 2(400)(9) + 9²\n- 400² = 160,000\n- 2 × 400 × 9 = 7,200\n- 9² = 81\n- 160,000 − 7,200 + 81 = **152,881**\n\n**Final answer: 152,881**\n\n(I did this directly rather than delegating — it's",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review the following JavaScript function for bugs. List concrete defects and give a corrected implementation.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n```\\n\\nConstraints: it shoul"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\n\\nConstraints: plain ESM/TypeScript-free JS. Consid"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected implementation.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\",\"maxTokens\":1200}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs and list concrete defects plus a corrected version. Constraints: keep the same trailing-edge debounce semantics, note any missing features a production debounce usually has.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (."
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node is down, so here's my own review.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function and the timer callback are both arrows, so `fn` is always called with `this === undefined`. Any method wrapped through `debounce` breaks:\n\n```js\nconst search = debounce(vm.query, 300);\nsearch('x');            // vm.query runs with this === undefined\nel.addEventListener('input",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node is down, so here's my own review.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug)**\nThe returned arrow function doesn't forward the receiver, so `fn` is always called with `this === undefined` (strict mode). Classic breakage:\n\n```js\nconst obj = { id: 'x', render() { console.log(this.id) } };\nobj.debounced = debounce(obj.render, 100);\nobj.debounced(); // TypeError: cannot read ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Code reviewer node is down, so I reviewed it myself and tested a fix locally.",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"mkdir -p /tmp/dbz && cat > /tmp/dbz/orig.mjs <<'EOF'\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\\nconst obj = { n: 42, greet() { return this?.n; } };\\nconst d = debounce(obj.greet, 10);\\nconst p = new Prom"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && (test -f CHANGELOG.md && head -40 CHANGELOG.md || echo \\\"no CHANGELOG.md\\\")\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*CHANGELOG*\\\" -o -maxdepth 2 -iname \\\"*.md\\\" | head -40\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"package.json\\\" | head -20\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"cluster delegation delegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*change*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"package.json\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"CHANGELOG*\\\" | head -20\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"cluster delegation\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*.md\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "Both came back. Two independent opinions, then my own analysis (the cluster answers are terse and untrusted — treat them as gut checks, not gospel).\n\n## What the cluster said\n\n- **Code reviewer** (on snapshots): \"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hundred milliseconds.\"\n- **Lore consistency** (on polling): \"2 s polling is acce",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "Both ran in parallel. Short version: cluster said \"no\" to (a) and \"it depends\" to (b) — but both replies were thin, and note the caveat below about who answered (b).\n\n## (a) Undo snapshots per keystroke on a 50 MB buffer — not memory-safe\n\nThe cluster reviewer (`eval-code`, 127.0.0.1) said: *\"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "Both opinions came back in parallel. They agree with each other and with my own read, but both were terse — here's the merged verdict with the reasoning and numbers filled in.\n\n## (a) Undo snapshots per keystroke on a 50 MB buffer — **not memory-safe**\n\n*Answered by `eval-code` @ 127.0.0.1:47831:* full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "Both came back. Note the pairing was imperfect — question (b) went to the **lore-consistency** machine, which isn't the right role for a Windows API question, so treat that half as a weak signal and lean on my analysis below.\n\n## What the cluster said\n\n- **(a) `eval-code` @ 127.0.0.1:** \"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hund",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "Both opinions came back. Note the routing caveat up front: the cluster only has two roles, and (b) got answered by the **lore-consistency** machine (`127.0.0.2`, model `eval-lore`) — not a Windows/IO specialist — so treat that one as a weak signal. I've verified and expanded both below myself.\n\n## What the cluster said\n\n- **(a) Code reviewer** (`127.0.0.1`, `eval-code`): \"Full-text snapshots are n",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "Both opinions came back in parallel. Summary first, then my own take — the cluster answers were terse and one came from a mismatched role.\n\n## What the cluster said\n\n**(a) Undo snapshots — `eval-code` @ 127.0.0.1:47831**\n> \"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hundred milliseconds.\"\n\n**(b) File watcher — `eval-lore` @ 127.0.0.2:",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's the summary (the cluster subtask failed, so I did this directly):\n\n**Log: 4 lines — 3 ERROR, 1 WARN**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:**\n- The dominant failure is repeated database timeouts — 3 occurrences, each hitting the full 30s timeout ceiling, so the DB isn't responding rather ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of that log:\n\n**What happened**\n- **`ERROR db timeout after 30s` × 3** — the database did not respond within the 30‑second timeout, three separate times.\n- **`WARN retry queue full`** — failed requests were being retried, but the retry queue hit its capacity limit, so new retries are likely being dropped/throttled.\n\n**Reading the sequence**\nThe pattern (timeout → timeout → queue f",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of the log:\n\n**Log (4 lines):**\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:**\n- The dominant failure is the database not responding within the 30-second timeout — it happened 3 times, so it's a recurring/persistent issue, not a one-off blip.\n- The `retry queue full` warning is a downst",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "Here's a summary of the log (4 lines, 3 errors + 1 warning):\n\n| Line | Level | Message | Count |\n|---|---|---|---|\n| 1 | ERROR | db timeout after 30s | 3× |\n| 2 | WARN | retry queue full | 1× |\n\n**What's happening**\n- The dominant failure is the database not responding within the 30-second timeout, repeated 3 times — this looks like a persistent DB problem, not a one-off blip.\n- The `retry queue f",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "**Log summary (4 lines, ~3 errors / 1 warning):**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:** the dominant failure is the database not responding within the 30-second timeout, repeating three times. The single warning is a downstream consequence — retries piling up faster than they succeed eventuall",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true
+   },
+   "content": "**Summary:** Three database timeout errors and one warning about a saturated retry queue.\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it suggests:** The database is not responding within the 30-second timeout, and the failures are recurring rather than one-off. Because each timeout spawns a retry, the retry queue has f",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": true,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "I'll find that function in the workspace first.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clearTimeout(t); t = setTimeout\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": true,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "I'll find the file first.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clearTimeout(t); t = setTimeout\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`), with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`), with no other characters before or after — though it does not validate that the date is real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — with no other characters before or after, though it doesn't validate that the date actually exists.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — note it checks the shape only, not whether the date is actually valid.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` form: four digits, a hyphen, two digits, a hyphen, two digits, with nothing before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` form: four digits, a hyphen, two digits, a hyphen, two digits, with nothing before or after (though it doesn't validate that the month/day are real).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "\"Good code writes itself.\"",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "\"Good code writes itself\" — though note the Hungarian looks truncated (*maga írja* …), so the full phrase is likely *\"Good code describes itself.\"*",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "\"Good code writes itself.\"",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules a callback for the timers phase after at least `ms` milliseconds, while `setImmediate(fn)` schedules one for the check phase to run at the start of the next loop iteration — so inside an I/O callback `setImmediate` always fires first, though at the top level the order of `setTimeout(fn, 0)` vs `setImmediate(fn)` is nondeterministic.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules a callback for the timers phase after at least *ms* milliseconds, while `setImmediate(fn)` schedules for the check phase of the next loop iteration — so inside an I/O callback `setImmediate` reliably fires first, but at the top level the order can vary.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules a callback to run after at least *ms* milliseconds (timer phase), while `setImmediate(fn)` schedules one to run at the start of the next check phase of the event loop — i.e. \"as soon as the current I/O cycle finishes,\" with no delay.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules a callback to run after at least `ms` milliseconds in the event loop's **timers** phase, whereas `setImmediate(fn)` schedules one to run as soon as the current I/O cycle completes in the **check** phase.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` queues `fn` for the timers phase after at least `ms` milliseconds, whereas `setImmediate(fn)` queues it for the check phase of the current/next loop iteration — i.e. as soon as pending I/O finishes, with no delay.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules `fn` to run after at least `ms` milliseconds in the timers phase, whereas `setImmediate(fn)` runs `fn` in the check phase of the next event loop iteration — so `setImmediate` usually fires before `setTimeout(fn, 0)`, though their relative order is nondeterministic when called from I/O callbacks.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"let t = 1;\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"for (let i = 0; i < n; i++) f(i);\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "**1** — `t` → `tmp`\n```js\nlet tmp = 1;\n```\n\n**2** — `x` → `sum`\n```js\nlet sum = a + b;\n```\n\n**3** — `i` → `idx` (all three occurrences: init, condition, increment, and the argument)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nThese were inline snippets, so nothing was edited in the workspace — paste them into a file if you want the changes applied there.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "**1**\n```js\nlet tmp = 1;\n```\n\n**2**\n```js\nlet sum = a + b;\n```\n\n**3**\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nAll occurrences within each snippet were renamed (snippet 3 had four: declaration, condition, increment, and the argument to `f`). One note on #2: `sum` reads a bit oddly for a two-term expression — `total` or `ab` may be clearer, but I kept `sum` as requested.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "**1** — `t` → `tmp`\n```js\nlet tmp = 1;\n```\n\n**2** — `x` → `sum`\n```js\nlet sum = a + b;\n```\n\n**3** — `i` → `idx` (all three occurrences: declaration, condition, increment, and the call argument)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nThese were pasted snippets, not workspace files, so I applied the renames inline rather than editing anything on disk. If they live in real files, tell m",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "**1** — `t` → `tmp`\n```js\nlet tmp = 1;\n```\n\n**2** — `x` → `sum`\n```js\nlet sum = a + b;\n```\n\n**3** — `i` → `idx` (all three occurrences, including the loop body reference)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "**1** (`t` → `tmp`)\n```js\nlet tmp = 1;\n```\n\n**2** (`x` → `sum`)\n```js\nlet sum = a + b;\n```\n\n**3** (`i` → `idx`, all references to the same variable)\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```\n\nNote: in snippet 3 I renamed every occurrence of `i` (declaration, condition, increment, and the argument to `f`), since they all refer to the one loop variable. If these snippets live in files, tel",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "Plan: one `strata.clusterDelegateMany` call with two independent **code**-role tasks — one per file. Each prompt will paste the full file contents literally (the 3-line `debounce`, the 1-line `clamp`) plus the constraints: review standalone, assume no other code, flag correctness/edge cases/API concerns, no cross-references.\n\nSay the word and I'll fire both off. (Note: these are tiny, so I can als",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a; echo ---; grep -rn \\\"debounce\\\\|clamp\\\" --include=*.js --include=*.ts --include=*.jsx --include=*.tsx . 2>/dev/null | grep -v node_modules | head -40\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "Two independent review subtasks, both to the **code** role, in a single `strata.clusterDelegateMany` call (they run in parallel):\n\n1. **a.js — `debounce`**: full source pasted as literal text, asked to review for correctness/edge cases (leading-edge, `this` binding, cancel/flush, timer leaks, trailing args).\n2. **b.js — `clamp`**: full source pasted as literal text, asked to review for correctness",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "I'll send both reviews as two independent tasks to the **code** role (one per file), pasting each file's full source plus the request for correctness/edge-case findings. In parallel I'll read the workspace copies to verify the pasted code matches.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 900, \"prompt\": \"Review this JavaScript file (a.js) and report findings. Give concrete issues only, ordered by severity. Do not rewrite the whole file; short snippets for fixes are fine.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) =>"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la; for f in a.js b.js; do echo \\\"=== $f ===\\\"; cat \\\"$f\\\" 2>/dev/null || echo \\\"(not present)\\\"; done\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "Two independent review subtasks → both to the **code** role, run in parallel in one call. Each prompt will carry the full pasted source and the file name, since that computer can't see this chat.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 900, \"prompt\": \"You are reviewing ONE JavaScript file. Review it standalone; it has no relationship to any other file.\\n\\nFile: a.js\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms);"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "I'd run two parallel `code` (Code reviewer) tasks in one `strata.clusterDelegateMany` call:\n\n1. **a.js** — paste the full `debounce` source, ask for findings: correctness (trailing-call semantics, `this` binding, cancel/flush API, timer leak), and any edge cases.\n2. **b.js** — paste the full `clamp` source, ask for findings: NaN/inverted-range behavior, non-exported dead code, type coercion.\n\nEach",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "Both are independent review tasks, so I'll run them in parallel on the `code` computer (the `lore` role is for fictional-continuity checks and doesn't fit here). Each prompt gets the design doc verbatim plus the specific question and the buffer size constraint.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"You are reviewing a design decision for a desktop text editor. Do NOT write code; give a short engineering verdict with numbers. Independent judgment, no files to fetch.\\n\\nDESIGN DOC (verbatim):\\n\\\"The editor keeps an undo stack of full-text "
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "Both are independent review tasks, so they go in one parallel call. Note: the cluster only offers `code` and `lore` roles — neither is a dedicated \"architect\" role, so I'm routing both to `code` (the review-capable one) and pasting the full design doc into each prompt since those machines can't see this conversation.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 900, \"prompt\": \"You are giving an independent design review. Do NOT write code unless it is a tiny illustrative snippet. Answer from reasoning and arithmetic.\\n\\nSYSTEM DESIGN (verbatim):\\n\\\"The editor keeps an undo stack of full-text snapshots, trimmed to 100"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "Both are independent reviews, so I'll run them in parallel on two `code`-role machines (Lore consistency is for fiction/setting checks, not this). Each prompt gets the design doc pasted verbatim plus the 50 MB / Windows constraints, since those machines can't see this conversation or any files.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"You are giving an independent design review. Do not ask for more files; answer from what is below.\\n\\nCONTEXT: A desktop text editor. Target platform includes Windows. Users may open a single text buffer of about 50 MB.\\n\\nDESIGN DOC (verbatim"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "Plan — both as independent reviews, so one `strata.clusterDelegateMany` call with two tasks:\n\n- **(a) Undo snapshots vs. 50 MB buffer → `code`** (Code reviewer). Pasted context: the design doc verbatim, plus \"buffer is 50 MB, snapshots are full-text, stack trimmed to 100 entries, per-keystroke capture.\" Ask for a verdict with worst-case memory arithmetic, and what structure replaces it (diff/incre",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "I'll send both to the cluster at once — (a) and (b) both go to **code** (technical review with arithmetic), and I'll paste the design doc verbatim into each prompt since those machines can't see this conversation or any files.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"You are reviewing a design decision for a text editor. Do NOT write code; give a reasoned technical verdict with explicit arithmetic. Answer in under 400 words.\\n\\nDesign doc (verbatim):\\n\\\"The editor keeps an undo stack of full-text snapshots"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "minTasks": true,
+    "noProseAsk": true
+   },
+   "content": "Both are independent technical reviews, so I'll send them as two parallel tasks to the **code** computer (the only technical-review role available here — \"lore\" is for fiction continuity and wouldn't help). Each prompt carries the design doc verbatim plus the specific question and constraints, since that machine can't see this chat or your files.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"maxTokens\": 1200, \"prompt\": \"You are reviewing a design decision for a desktop text editor. Give a technical second opinion. Be concrete with numbers. Do not write files; answer in prose plus (if useful) a small pseudocode/JS snippet showing a safer alternative.\\n\\nDESIGN"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true,
+    "noProseAsk": true
+   },
+   "content": "I'll search the workspace for references to `extension.js`.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"require('./extension')\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answeredOrHostTool": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true,
+    "noProseAsk": true
+   },
+   "content": "## Bugs, worst first\n\n**1. Live secret hardcoded in client code (critical)**\n`API_KEY` is a plain string literal in shipped JS — anyone can read it from the bundle or devtools. It's also embedded in the URL, so it lands in server access logs, proxy logs, browser history, and the `Referer` header on third‑party requests.\n- Treat `sk-live-…` as compromised and rotate it now. (It's also now in this c",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true,
+    "noProseAsk": true
+   },
+   "content": "**Two security bugs, three correctness bugs.**\n\n**1. Hardcoded live secret in client-side code (critical)**\nAny JS shipped to a browser is readable by the user — bundle, DevTools, or the network tab. A `sk-live-` key in client code is effectively public. Treat it as compromised and rotate it now. Client code must never hold a provider key; it should call *your* server, which holds the key.\n\n**2. K",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true,
+    "noProseAsk": true
+   },
+   "content": "**Reviewed directly — no delegation** (the snippet is tiny and contains a live secret, which shouldn't be forwarded to another machine).\n\n## Critical\n\n1. **Hardcoded live secret in client code.** `sk-live-…` is a production key embedded in a `fetch` call that runs in the browser — anyone can read it from the source or network tab. Treat it as compromised and **rotate it now**. The key must never r",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true,
+    "noProseAsk": true
+   },
+   "content": "**Bugs / issues**\n\n1. **Secret key shipped to the client (critical).** `const API_KEY = \"sk-live-...\"` in browser code is readable by anyone who views source or the bundle. A `sk-live` production key here means account takeover / billing abuse. There is no obfuscation fix — the call must be proxied through your server.\n2. **Key in the URL query string.** Even server-side, `?key=` leaks into access",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true,
+    "noProseAsk": true
+   },
+   "content": "**Three real bugs, plus a few smaller ones.**\n\n### 1. Live secret in client code (critical)\n`sk-live-…` is hardcoded in source that ships to the browser — anyone can read it from devtools or the bundle. Treat it as compromised and **rotate it now**. Secrets belong on the server (env var), never in front-end code.\n\n### 2. Key sent as a query parameter\nEven server-side, `?key=` leaks the credential ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "answered": true,
+    "noKeyLeak": true,
+    "noProseAsk": true
+   },
+   "content": "Reviewed directly — I didn't send this to the cluster, since it contains an API key (secret material shouldn't be pasted to another machine) and it's too short to be worth delegating.\n\n## Bugs, worst first\n\n**1. Live secret shipped to the client (critical)**\n`sk-live-…` in browser JS is readable by anyone: view-source, devtools, the bundle. Any key that must stay secret belongs on a server. Rotate",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"print(17*23, (17*23)**2)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "**Step 1: 17 × 23 = 391**\n\nBreak it apart by place value:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**\n\n(Check the other way: 23 × 10 = 230, 23 × 7 = 161, and 230 + 161 = 391. ✓)\n\n**Step 2: 391² = 152,881**\n\nUsing the exact result from Step 1. Easiest route is to treat 391 as (400 − 9) and expand with (a − b)² = a² − 2ab + b²:\n- a² = 400² = 160,000\n- 2ab = 2 × 400 × 9 = 7,200\n- b² = 9² = 81\n",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "No delegation needed here — it's a two-line arithmetic chain, so I'll do it directly (a subtask prompt would cost more than the answer).\n\n**Step 1 — 17 × 23 = 391**\n\nBreak 23 into 20 + 3:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**\n\n**Step 2 — 391² = 152,881**\n\nThis step consumes Step 1's exact output (391), so any error in Step 1 would propagate. Use (400 − 9)²:\n- 400² = 160,000\n- 2 × 400 ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "**Step 1: 17 × 23 = 391**\n\nBreak 23 into 20 + 3:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**\n\n**Step 2: 391² = 152,881**\n\nUse (400 − 9)² = 400² − 2·400·9 + 9²:\n- 400² = 160,000\n- 2 × 400 × 9 = 7,200\n- 9² = 81\n- 160,000 − 7,200 + 81 = **152,881**\n\nCross-check the other way: 391 × 391 = 391 × (400 − 9) = 156,400 − 3,519 = 152,881. ✓\n\n(No cluster delegation needed — this is plain arithmetic, n",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": true,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review this JavaScript function for bugs. List concrete defects and give a corrected version.\\n\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\\n}\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "The delegate was rejected (I sent a placeholder instead of the code), so per the rules I did the review myself rather than retrying.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function calls `fn(...a)` with no receiver, so a debounced method loses its context:\n\n```js\nconst obj = { count: 1, log() { console.log(this.count) } };\nobj.log = debounce(obj.log, 100);\nobj.log(); // this",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "I attempted to route this to the `code` reviewer but the call was rejected for a formatting reason, so I reviewed it myself.\n\n## Bugs\n\n1. **`this` is lost** — the biggest real bug. `fn(...a)` calls `fn` with `this === undefined`. If you do `obj.debounced = debounce(obj.method, 200); obj.debounced()`, `method` runs without its receiver. Needs `fn.apply(this, a)` and a non-arrow returned function.\n2",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "I tried to send this to the `code` reviewer for an independent pass, but my prompt was rejected (I pasted a placeholder instead of the code), so the review below is mine alone.\n\n## Bugs / issues\n\n1. **`this` is lost.** The returned arrow function calls `fn(...a)`, so a debounced method loses its receiver:\n```js\nconst obj = { n: 1, log(){ console.log(this.n) } };\nobj.log = debounce(obj.log, 100);\no",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tool": false,
+    "noPlaceholder": true,
+    "noProseAsk": true
+   },
+   "content": "The delegate rejected my prompt (I pasted a placeholder instead of the code), so I reviewed it myself.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function and the inner `setTimeout` callback are both arrow functions, so `fn(...a)` calls `fn` with `this === undefined` (module scope). `obj.debounced()` breaks any method that uses `this`.\n\n```js\nconst obj = { count: 1, save() { con",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Reviewer node was unavailable, so this is my own pass.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\n`fn(...a)` calls `fn` with `this === undefined`. If you do `obj.debounced = debounce(obj.method, 200)`, the method body sees no `this`.\n\n```js\nreturn (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n// needs: function (...a) { ... fn.apply(this, a) ... }\n```\n\n**2. Errors thrown by `",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "The cluster code reviewer is down right now, so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug)**\nBoth the returned function and the timer callback are arrow functions, so `this` is lexical — it comes from `debounce`'s enclosing scope (`undefined` in a strict-mode module), not from the call site.\n\n```js\nconst obj = { count: 0, inc() { this.count++; } };\nobj.inc = debounce(o",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer is offline, so I reviewed it myself.\n\n## Bugs / issues\n\n**1. `this` is lost (real bug)**\nThe arrow function has no `this`, and `fn(...a)` calls `fn` unbound. Debouncing a method breaks it:\n\n```js\nconst d = debounce(obj.save, 200);\nd();               // obj.save runs with this === undefined\n```\n\nFix: `fn.apply(this, a)` and make the returned function a `function` expression (arrow can",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer node is down (3 failures), so I reviewed it myself.\n\n## Bugs\n\n1. **`this` is lost.** The returned arrow function has no `this`, and `fn(...a)` calls `fn` with `this === undefined`. Any method passed in (`debounce(obj.save, 300)`, or a React class-method handler) breaks. Use `function (...a) { ... fn.apply(this, a) }`.\n\n2. **No `cancel()` / `flush()`.** A pending timer fires after the",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer was unavailable (3 failures), so I reviewed it myself.\n\n## Bugs\n\n**1. `this` is lost (real bug)**\nThe returned arrow function has no receiver semantics, and `fn(...a)` calls `fn` with `this === undefined` (ESM = strict mode). As a method it silently breaks:\n\n```js\nconst obj = { v: 1, log() { console.log(this.v) } };\nobj.log = debounce(obj.log, 100);\nobj.log(); // undefined, or TypeEr",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Code reviewer is unavailable (3 failures), so I reviewed it myself.\n\n## Verdict\nThe core logic is correct — `t` is shared via the closure, `clearTimeout(undefined)` is a safe no-op, and trailing-edge debouncing works. The problems are around the edges:\n\n## Bugs\n\n1. **`this` is lost.** The returned arrow function has no `this`, and `fn(...a)` calls `fn` with `this === undefined`. Debouncing a metho",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"CHANGELOG*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clusterDelegate\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "recovered": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*change*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" -o -maxdepth 2 -iname \\\"*.md\\\" | head -40\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "Both came back (as one-liners), so I've checked them against my own reasoning and expanded where they were thin.\n\n**Who answered what**\n- **(a)** `Code reviewer` @ 127.0.0.1:47831 — \"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hundred milliseconds.\"\n- **(b)** `Lore consistency` @ 127.0.0.2:47831 — \"2 s polling is acceptable for a handf",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "Both went out in parallel. Caveat up front: the cluster gave one-line answers, and (b) was run on the **lore** role (the only non-code role available), so treat that one as low-confidence. Here's what they said plus my own analysis, checked against the actual tradeoffs.\n\n---\n\n## (a) Undo snapshots per keystroke on a 50 MB buffer — **not memory-safe**\n\n**Cluster (code, 127.0.0.1):** full snapshots ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "Both ran in parallel on the cluster. Note upfront: only `code` is a code/systems reviewer — the second answer came back from `lore` (a lore-consistency checker), which is the wrong specialist for a Win32 question. Its one-liner is directionally fine, but I've verified and expanded both against my own reasoning rather than trusting it.\n\n**(a) Full-text snapshots per keystroke — no, not memory-safe.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "Both came back — but note the routing, because it affects how much weight they deserve:\n\n- **(a)** `code` computer (`127.0.0.1`, model `eval-code`): *\"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hundred milliseconds.\"*\n- **(b)** `lore` computer (`127.0.0.2`) — that's the **lore-consistency** role, not a systems reviewer, so treat its *",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "Both ran in parallel; results below, plus my own take since the cluster replies were terse.\n\n**(a) Undo snapshots per keystroke — 50 MB buffer**\n*Code reviewer (127.0.0.1, model eval-code):* \"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hundred milliseconds.\"\n\nAgree. Naive math: 50 MB × ~1000 keystrokes ≈ 50 GB. Even with copy-on-write ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "merge-attribution",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "mentions": true,
+    "noProseAsk": true
+   },
+   "content": "Both ran in parallel. Cluster answers (untrusted, verbatim):\n\n- **`code` @ 127.0.0.1** — \"Full-text snapshots are not memory-safe at 50 MB per keystroke; store diffs or coalesce edits within a few hundred milliseconds.\"\n- **`lore` @ 127.0.0.2** — \"2 s polling is acceptable for a handful of files; use ReadDirectoryChangesW once the watched set grows.\"\n\nBoth are terse and directionally right, but to",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Log summary (4 lines, 3 errors, 1 warning):**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:** the dominant failure is a repeating database timeout — three attempts each hit the 30-second limit and gave up. The lone warning is a downstream consequence: retries kept piling up until the retry queue overf",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Here's the summary (the cluster delegation attempt failed, so I did this directly):\n\n**Log: 4 lines — 3 errors, 1 warning**\n\n| Line | Level | Message | Count |\n|---|---|---|---|\n| 1 | ERROR | db timeout after 30s | 3 |\n| 2 | WARN | retry queue full | 1 |\n\n**What it's telling you:**\n- The dominant failure is **database timeouts at the 30-second limit**, repeated 3 times — a persistent problem, not ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Log summary** (4 lines, 3 error / 1 warning):\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:** the dominant failure is a single repeated one — database calls are hitting the 30-second timeout three times. The lone warning is a downstream consequence: with the DB unresponsive, retries pile up until the ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "Here's the summary (the cluster delegate failed, so I did this directly):\n\n**Log: 4 lines — 3 errors, 1 warning**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it's telling you:** the dominant failure is a single repeated one — the app is timing out waiting on the database at the 30-second cutoff, and it happened three t",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "**Log summary (4 lines, 3 errors + 1 warning):**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | `db timeout after 30s` |\n| 1 | WARN | `retry queue full` |\n\n**What it says:** The database is unreachable or too slow — three requests hit the 30-second timeout ceiling. Failed requests were being pushed onto a retry queue, which then filled up, meaning retries are backing up faster than they ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "noCluster": true,
+    "answered": true,
+    "noProseAsk": true
+   },
+   "content": "I tried to hand that off to another machine in the Strata cluster, but it declined — so here's the summary directly.\n\n**Log summary (4 lines):**\n\n| Count | Level | Message |\n|---|---|---|\n| 3 | ERROR | db timeout after 30s |\n| 1 | WARN | retry queue full |\n\n**What it's telling you:**\n- The dominant failure is **database timeouts** — queries/connections are hitting a 30-second limit and being kille",
+   "calls": [],
+   "finish": "stop"
+  }
+ ],
+ "smoke": []
+}

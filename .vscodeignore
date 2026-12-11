@@ -16,6 +16,10 @@ _*.html
 _*.png
 __*.json
 test/**
+eval/**
+tools/**
+cluster-test/**
+cluster-all-test/**
 .git/**
 _*.py
 .gitignore
@@ -25,3 +29,12 @@ Privat_Text.txt
 _diff/**
 diff_remote_readme.txt
 vsix-extract/**
+CHECKLIST-*.md
+Backup **
+Old version backups/**
+Backup 0.3.0_ONLY dont change!/**
+Skills for Strata/**
+_BACKUPS_ONLY!/**
+_*.md
+Privat_Text.txt
+README_Full.md

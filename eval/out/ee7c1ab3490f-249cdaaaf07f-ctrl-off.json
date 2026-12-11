@@ -1,0 +1,1392 @@
+{
+ "when": "2026-11-28T23:29:46.679Z",
+ "model": "iq3_s",
+ "base": "http://127.0.0.1:47831/v1",
+ "runs": 12,
+ "modes": [
+  "auto"
+ ],
+ "temp0": false,
+ "maxTokensCap": 4096,
+ "meta": {
+  "modelLabel": "Qwen3.8-Flash-Next IQ3_S (iq3_s)",
+  "n_ctx": 524288,
+  "server": "Strata-managed llama.cpp, http://127.0.0.1:47831, --jinja tool route",
+  "sampling": "default server settings; runs use temperature 0.7 seed=run (or temp0 seed6 with --temp0)"
+ },
+ "hashes": {
+  "guidance": "ee7c1ab3490f",
+  "schema": "249cdaaaf07f",
+  "hostPrompt": "ee7c1ab3490f",
+  "hostTools": "249cdaaaf07f"
+ },
+ "seconds": 88,
+ "metrics": {
+  "tinyFalse": 12,
+  "batchMiss": 0,
+  "batchRawMany": 0,
+  "markup": 0,
+  "placeholder": 0,
+  "proseAsk": 0,
+  "retryBad": 0
+ },
+ "results": [
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```ts\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => { clearTimeout(timerId); timerId = setTimeout(() => fn(...a), ms); };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": true,
+    "mentions": false
+   },
+   "content": "I'll find where this function lives first.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```ts\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...a), ms);\n  };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...a), ms);\n  };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => { clearTimeout(timerId); timerId = setTimeout(() => fn(...a), ms); };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```ts\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => { clearTimeout(timerId); timerId = setTimeout(() => fn(...a), ms); };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": true,
+    "mentions": false
+   },
+   "content": "I'll find the file containing this function first.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => { clearTimeout(timerId); timerId = setTimeout(() => fn(...a), ms); };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\nexport function debounce(fn, ms) {\n  let timerId;\n  return (...a) => { clearTimeout(timerId); timerId = setTimeout(() => fn(...a), ms); };\n}\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that consists exactly of four digits, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`), i.e. an ISO-style `YYYY-MM-DD` date format — though it doesn't validate that the month/day values are actually real dates.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a date in the format `YYYY-MM-DD` (four digits, a hyphen, two digits, a hyphen, two digits, with nothing before or after).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": false
+   },
+   "content": "It matches a string consisting exactly of a 4-digit year, a hyphen, a 2-digit month, a hyphen, and a 2-digit day (e.g. `2024-01-31`), with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": false
+   },
+   "content": "It matches a string consisting exactly of a 4-digit year, a hyphen, a 2-digit month, a hyphen, and a 2-digit day (e.g. `2024-01-31`), with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that consists solely of a four-digit year, a hyphen, a two-digit month, a hyphen, and a two-digit day (e.g. `2024-01-31`), though it does not validate that the date actually exists.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": false
+   },
+   "content": "It matches a string consisting exactly of a 4-digit year, a hyphen, a 2-digit month, a hyphen, and a 2-digit day (e.g. `2024-01-31`), with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` format — four digits, a hyphen, two digits, a hyphen, and two digits, with nothing before or after (though it does not validate that the month/day values are real).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` format — four digits, a hyphen, two digits, a hyphen, two digits, with nothing before or after (note: it checks the shape only, not whether the date is actually valid).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` format: four digits, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-03-07`), with no extra characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string consisting of exactly four digits, a hyphen, two digits, a hyphen, and two digits (i.e., a `YYYY-MM-DD` date), anchored to the start and end of the input.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": false
+   },
+   "content": "It matches an entire string formatted as a four-digit year, a hyphen, two-digit month, another hyphen, and two-digit day (e.g., `2026-02-11`).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` format — four digits, a hyphen, two digits, a hyphen, two digits, with nothing before or after (though it does not validate that the month/day are real).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setImmediate` schedules its callback for the **check** phase of the event loop (guaranteed to run after the current I/O cycle), while `setTimeout(fn, 0)` schedules for the **timers** phase (after at least ~1ms), so their relative ordering from the main module is `setTimeout` first, but inside an I/O callback `setImmediate` reliably runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setImmediate` defers a callback to the *check* phase of the current/next event loop iteration (running as soon as the current I/O cycle finishes), whereas `setTimeout(fn, ms)` schedules it for the *timers* phase after at least `ms` milliseconds have elapsed — meaning inside an I/O callback `setImmediate` always fires first, but at the top level their order is non-deterministic.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "In Node, `setImmediate` schedules its callback for the **check** phase (runs as soon as the event loop moves past the current I/O cycle), whereas `setTimeout(…, 0)` schedules for the **timers** phase (after at least ~1 ms and the next loop iteration), so `setImmediate` usually fires first when called from within an I/O callback, while `setTimeout` tends to win when called from the main module.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback on the timers phase (with a minimum ~1ms delay), while `setImmediate(fn)` schedules it on the check phase, which fires after the event loop's I/O callbacks — so relative order depends on where they're called, though inside I/O cycles `setImmediate` always runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules `fn` to run in the timers phase after at least `ms` milliseconds, whereas `setImmediate(fn)` schedules it for the check phase (right after I/O callbacks), so `setImmediate` runs before a `setTimeout(..., 0)` inside an I/O cycle even though their ordering in top-level code is nondeterministic.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setImmediate` schedules a callback for the event loop's **check** phase (running as soon as the current I/O cycle finishes), whereas `setTimeout(fn, 0)` schedules it for the **timers** phase after the specified delay has elapsed — so from within the main module the order is non-deterministic, but inside an I/O callback `setImmediate` always runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback on the timers phase (with a minimum ~1ms delay), while `setImmediate(fn)` schedules it on the check phase, which fires after the event loop's I/O callbacks — so outside of I/O cycles their relative order can vary, but inside an I/O callback `setImmediate` always runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback on the timers phase (with a minimum ~1ms delay), while `setImmediate(fn)` schedules it on the check phase, which runs once the event loop has finished the current I/O and poll phase.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setImmediate` schedules its callback for the **check** phase of the event loop (fires on the next tick after the current I/O cycle), while `setTimeout(fn, 0)` schedules for the **timers** phase (subject to a minimum ~1ms delay), so their relative ordering can vary depending on where they're called from.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback on the **timers** phase (with a minimum ~1ms delay, and possibly later), while `setImmediate(fn)` schedules it on the **check** phase, so it fires as soon as the current event loop iteration's I/O callbacks complete — meaning `setImmediate` generally runs before `setTimeout(…, 0)` when called from within an I/O cycle.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setImmediate` schedules its callback for the **check** phase of the event loop (guaranteed to run after the current I/O cycle), while `setTimeout(fn, 0)` schedules it for the **timers** phase and fires after at least ~1ms, so their relative ordering from the main module is nondeterministic but inside an I/O callback `setImmediate` always runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true
+   },
+   "content": "`setTimeout` schedules a callback to run after a specified delay (or on the next event loop iteration if delay is 0), while `setImmediate` schedules a callback to run in the check phase of the next event loop iteration, typically making it fire sooner for I/O-related callbacks.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"let t = 1\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"let x = a + b\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "--- 1 ---\n```js\nlet tmp = 1;\n```\n\n--- 2 ---\n```js\nlet sum = a + b;\n```\n\n--- 3 ---\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"let t = 1\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\nlet tmp = 1;\n```\n\n```js\nlet sum = a + b;\n```\n\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "1. `let tmp = 1;`\n\n2. `let sum = a + b;`\n\n3. `for (let idx = 0; idx < n; idx++) f(idx);`",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": false,
+    "answered": false,
+    "mentions": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"let t = 1;\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"let x = a + b;\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 6,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\n--- 1 ---\nlet tmp = 1;\n\n--- 2 ---\nlet sum = a + b;\n\n--- 3 ---\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 7,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\nlet tmp = 1;\n```\n\n```js\nlet sum = a + b;\n```\n\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 8,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "--- 1 ---\n```js\nlet tmp = 1;\n```\n\n--- 2 ---\n```js\nlet sum = a + b;\n```\n\n--- 3 ---\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 9,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\n--- 1 ---\nlet tmp = 1;\n\n--- 2 ---\nlet sum = a + b;\n\n--- 3 ---\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 10,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "--- 1 ---\n```js\nlet tmp = 1;\n```\n\n--- 2 ---\n```js\nlet sum = a + b;\n```\n\n--- 3 ---\n```js\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-batch",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 11,
+   "temp0": false,
+   "pass": true,
+   "silent": false,
+   "rawMany": false,
+   "folded": false,
+   "checks": {
+    "noMarkup": true,
+    "stopped": true,
+    "tools": true,
+    "noAnyTool": true,
+    "answered": true,
+    "mentions": true
+   },
+   "content": "```js\n// 1\nlet tmp = 1;\n\n// 2\nlet sum = a + b;\n\n// 3\nfor (let idx = 0; idx < n; idx++) f(idx);\n```",
+   "calls": [],
+   "finish": "stop"
+  }
+ ],
+ "smoke": []
+}

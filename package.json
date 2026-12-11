@@ -1,13 +1,26 @@
 {
   "name": "strata-copilot-chat",
   "displayName": "Strata for Copilot Chat",
-  "description": "Strata for Copilot Chat: run Strata local OpenAI-compatible models in GitHub Copilot Chat like LM Studio. Text, tool calls, images, reasoning effort, auto-detected limits and automatic reconnect when Strata restarts. Built using the LM Studio provider extension.",
-  "version": "0.3.0",
+  "description": "Strata for Copilot Chat: run Strata's local OpenAI-compatible models in GitHub Copilot Chat. Text, tool calls, images, reasoning effort, auto-detected limits and automatic reconnect when Strata restarts. Multi-computer clusters, workspace tools and a visible, toggleable context window.",
+  "version": "0.6.1",
   "publisher": "xardiant",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/xardiant/strata-copilot-chat"
+  },
+  "bugs": {
+    "url": "https://github.com/xardiant/strata-copilot-chat/issues"
+  },
+  "homepage": "https://github.com/xardiant/strata-copilot-chat#readme",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Strata connects to servers and runs tasks on other computers; it needs a trusted workspace so a cloned folder cannot redirect those connections."
+    }
   },
   "icon": "icon.png",
   "keywords": [
@@ -17,7 +30,7 @@
     "image-input"
   ],
   "engines": {
-    "vscode": "^1.104.0"
+    "vscode": "^1.109.0"
   },
   "categories": [
     "AI",
@@ -33,7 +46,8 @@
       {
         "vendor": "strata",
         "displayName": "Strata",
-        "icon": "icon.png"
+        "icon": "icon.png",
+        "managementCommand": "strata.showEndpoints"
       }
     ],
     "commands": [
@@ -41,6 +55,378 @@
         "command": "strata.refreshModels",
         "title": "Strata: Refresh Models",
         "category": "Strata"
+      },
+      {
+        "command": "strata.showEndpoints",
+        "title": "Strata: Show Connected Servers",
+        "category": "Strata"
+      },
+      {
+        "command": "strata.reviewBlockedEndpoints",
+        "title": "Strata: Review Blocked Endpoints",
+        "category": "Strata",
+        "markdownDescription": "Lists the computers that are not on `strata.allowedEndpoints` (they are never contacted) and asks whether to use them for this session or add them to the allow-list."
+      },
+      {
+        "command": "strata.showDetectedContextWindow",
+        "title": "Strata: Show Detected Context Window",
+        "category": "Strata",
+        "markdownDescription": "Shows the context window Strata detects for the main computer (from Strata's model metadata, the /models list, or llama.cpp's n_ctx) and lets you write that value into `strata.contextWindow` or type a manual number. With the setting on `0` the detected value is written back automatically, so you can see it in settings.json; any manual value is never overwritten."
+      },
+      {
+        "command": "strata.restoreModelId",
+        "title": "Strata: Restore Old Model Id",
+        "category": "Strata"
+      },
+      {
+        "command": "strata.setServerApiKey",
+        "title": "Strata: Set Server API Key",
+        "category": "Strata",
+        "markdownDescription": "Saves the key for one Strata server in VS Code's SecretStorage (never in a settings file). The stored key is used for that server unless the server entry carries its own inline `apiKey`."
+      },
+      {
+        "command": "strata.clearServerApiKey",
+        "title": "Strata: Clear Server API Key",
+        "category": "Strata"
+      },
+      {
+        "command": "strata.resetClusterHealth",
+        "title": "Strata: Reset Cluster Health",
+        "category": "Strata"
+      }
+    ],
+    "chatSkills": [
+      {
+        "path": "./skills/pixel-art-image-generation/SKILL.md"
+      },
+      {
+        "path": "./skills/itch-asset-research/SKILL.md"
+      },
+      {
+        "path": "./skills/sprite-sheet-analysis/SKILL.md"
+      },
+      {
+        "path": "./skills/strata-workspace-tools/SKILL.md"
+      },
+      {
+        "path": "./skills/strata-cluster/SKILL.md"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "strata_clusterDelegate",
+        "toolReferenceName": "clusterDelegate",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: delegate to cluster role",
+        "modelDescription": "Hand one self-contained task to a specialist Strata computer in the shared workspace cluster and get its answer back as text. Name the role yourself after what the task needs, e.g. 'fact checker', 'persona builder', 'asset scout', 'researcher', 'code reviewer', 'writer' - the extension matches it to a configured role or names a new one and builds a good persona for it. Built-in preset personas exist for fact-checking, persona/character work, copywriting, asset finding, research, coding, review, writing, brainstorming and planning jobs. Prefer this tool whenever a subtask is self-contained and could run on another computer while you keep working - passing work off is faster than doing it yourself. For two or more independent subtasks use strata_clusterDelegateMany instead, which runs them at the same time.",
+        "tags": ["strata", "cluster"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "What the delegate should be, named after the task, e.g. 'fact checker', 'asset scout', 'code reviewer', or a role you configured. Matched against configured roles and built-in presets."
+            },
+            "prompt": {
+              "type": "string",
+              "description": "The whole task, self-contained: the other computer cannot see this conversation."
+            },
+            "maxTokens": {
+              "type": "number",
+              "description": "Optional answer budget in tokens."
+            }
+          },
+          "required": ["role", "prompt"]
+        }
+      },
+      {
+        "name": "strata_clusterDelegateMany",
+        "toolReferenceName": "clusterDelegateMany",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: run several cluster tasks at once",
+        "modelDescription": "Run several self-contained subtasks on the Strata cluster at the same time and get every answer back in one tool result, in the order given. Use this instead of repeated strata_clusterDelegate calls whenever two or more subtasks are independent of each other - parallel work on other computers is much faster. Each task names its own role.",
+        "tags": ["strata", "cluster"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "tasks": {
+              "type": "array",
+              "description": "Independent subtasks to run at the same time.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "description": "What that delegate should be, named after its task, e.g. 'lore checker', 'code reviewer', or a role you configured."
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "The whole task, self-contained: that computer cannot see this conversation."
+                  },
+                  "maxTokens": {
+                    "type": "number",
+                    "description": "Optional answer budget in tokens."
+                  }
+                },
+                "required": ["role", "prompt"]
+              }
+            }
+          },
+          "required": ["tasks"]
+        }
+      },
+      {
+        "name": "strata_workspaceRunInTerminal",
+        "toolReferenceName": "runInTerminal",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: run in terminal",
+        "modelDescription": "Runs a shell command in the open workspace and returns stdout/stderr with the exit code. Use it to build, test, install packages or inspect the machine. Requires the strata.workspaceTools setting to be on; the user confirms every command before it runs. Output is capped.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "description": "The shell command to run (PowerShell on Windows, /bin/sh elsewhere)."
+            },
+            "cwd": {
+              "type": "string",
+              "description": "Folder to run in, relative to a workspace root (default: the first workspace root)."
+            }
+          },
+          "required": ["command"]
+        }
+      },
+      {
+        "name": "strata_workspaceReadFile",
+        "toolReferenceName": "readFile",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: read file",
+        "modelDescription": "Reads a text file from the open workspace and returns its contents with line numbers. Long files are cut: pass startLine and endLine to read the next part. Binary files and secret-looking files (.env, keys, tokens) are refused.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "File path, relative to a workspace root (e.g. 'src/app.js' or '.' for the root folder)."
+            },
+            "startLine": {
+              "type": "integer",
+              "description": "1-based first line to read (default 1)."
+            },
+            "endLine": {
+              "type": "integer",
+              "description": "Last line to read (default: 400 lines after startLine)."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "strata_workspaceWriteFile",
+        "toolReferenceName": "writeFile",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: write file",
+        "modelDescription": "Writes content to a file in the open workspace, creating it (with parent folders) or replacing its content. Requires the strata.workspaceTools setting; the user confirms every write. Content that looks like a secret is refused.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "File path to write, relative to a workspace root."
+            },
+            "content": {
+              "type": "string",
+              "description": "The full new content of the file."
+            }
+          },
+          "required": ["path", "content"]
+        }
+      },
+      {
+        "name": "strata_workspaceListDirectory",
+        "toolReferenceName": "listDirectory",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: list directory",
+        "modelDescription": "Lists the files and folders in a workspace directory (folders first, marked with a trailing slash). Dependency, build-output and version-control folders are hidden.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Folder path, relative to a workspace root (default: the workspace root)."
+            }
+          }
+        }
+      },
+      {
+        "name": "strata_workspaceSearchFiles",
+        "toolReferenceName": "searchFiles",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: search files",
+        "modelDescription": "Searches for a regular expression across the open workspace's text files and returns file:line: matches. Case-insensitive by default. Skips dependencies, build output and version control.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "description": "Regular expression to look for in file contents."
+            },
+            "path": {
+              "type": "string",
+              "description": "Folder or file to search in, relative to a workspace root (default: the whole workspace)."
+            },
+            "caseSensitive": {
+              "type": "boolean",
+              "description": "Match case exactly (default false)."
+            }
+          },
+          "required": ["pattern"]
+        }
+      },
+      {
+        "name": "strata_workspaceCodebaseIndex",
+        "toolReferenceName": "codebaseIndex",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: get codebase index",
+        "modelDescription": "Builds a structural index of the open workspace: every source file with its size and top-level declarations (functions, classes, constants). Use it first to understand a project layout before reading files.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "strata_workspaceLastTerminalCommand",
+        "toolReferenceName": "lastTerminalCommand",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: last terminal command",
+        "modelDescription": "Reads the last command the run-in-terminal tool executed: its stdout/stderr, exit code and duration. Use it to inspect what a previous command did.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "strata_workspaceProposeEdit",
+        "toolReferenceName": "proposeEdit",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: propose workspace edit",
+        "modelDescription": "Stages a proposed change to an existing workspace file as a reviewable unified diff. The file itself is NOT changed - the user reviews the patch and applies it. Requires the strata.workspaceTools setting; the user confirms before it is staged.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Existing file to propose a change for, relative to a workspace root."
+            },
+            "content": {
+              "type": "string",
+              "description": "The full new content of the file."
+            }
+          },
+          "required": ["path", "content"]
+        }
+      },
+      {
+        "name": "strata_workspaceDiagnostics",
+        "toolReferenceName": "diagnostics",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: get diagnostics",
+        "modelDescription": "Reads the errors and warnings VS Code already computed for the open workspace (file:line:column [severity] message). Read-only.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "only": {
+              "type": "string",
+              "enum": ["both", "errors", "warnings"],
+              "description": "Which severities to return (default both)."
+            }
+          }
+        }
+      },
+      {
+        "name": "strata_workspaceGit",
+        "toolReferenceName": "git",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: git info (read-only)",
+        "modelDescription": "Runs a READ-ONLY git command in the workspace and returns its output: status, diff, log, show, branch, ls-files, rev-parse, remote, tag, blame. Nothing is changed; commits go through strata_workspaceGitCommit with the user's confirmation.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "args": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Git subcommand and arguments, e.g. ['status'] or ['log', '--oneline', '-5']. Only read-only subcommands are allowed."
+            },
+            "cwd": {
+              "type": "string",
+              "description": "Folder to run in, relative to a workspace root (default: the first workspace root)."
+            }
+          },
+          "required": ["args"]
+        }
+      },
+      {
+        "name": "strata_workspaceCommitMessage",
+        "toolReferenceName": "commitMessage",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: generate commit message",
+        "modelDescription": "Triggers VS Code's native commit-message generator for the staged changes and returns the proposal. It does NOT commit; the user must confirm the message with strata_workspaceGitCommit.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "strata_workspaceGitCommit",
+        "toolReferenceName": "gitCommit",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: git commit",
+        "modelDescription": "Creates a git commit with the given message, committing what is already staged. Requires the strata.workspaceTools setting; the user confirms the EXACT message before the commit runs. Nothing is pushed.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "The full commit message. Follow Conventional Commits (type(scope): summary) when the project uses them."
+            }
+          },
+          "required": ["message"]
+        }
+      },
+      {
+        "name": "strata_workspaceGenerateImage",
+        "toolReferenceName": "generateImage",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: generate image",
+        "modelDescription": "Generates a PNG image from a text description using an image model loaded in Strata (Flux, SDXL, ...). Auto-detects the loaded image model, or uses the strata.imageModel setting. Returns the image.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "description": "Text description of the image to generate."
+            },
+            "size": {
+              "type": "string",
+              "enum": ["256x256", "512x512", "1024x1024"],
+              "description": "Image size (default 1024x1024)."
+            }
+          },
+          "required": ["prompt"]
+        }
       }
     ],
     "configuration": {
@@ -48,45 +434,228 @@
       "properties": {
         "strata.baseUrl": {
           "type": "string",
+          "scope": "machine",
           "default": "http://127.0.0.1:47831/v1",
           "description": "Base URL of the Strata OpenAI-compatible API (the 'API base URL' shown in the Strata app)."
         },
         "strata.apiKey": {
           "type": "string",
+          "scope": "machine",
           "default": "",
-          "description": "Optional API key. Leave empty when Strata has no key configured."
+          "markdownDescription": "Optional API key. Leave empty when Strata has no key configured. This is a **machine-level** setting on purpose: a workspace folder can never set or read it, so opening someone else's folder cannot leak or replace your key."
+        },
+        "strata.allowedEndpoints": {
+          "type": "array",
+          "scope": "machine",
+          "items": { "type": "string" },
+          "default": ["http://127.0.0.1:47831", "http://localhost:47831"],
+          "markdownDescription": "Computers Strata may talk to without asking. Everything you chat, every tool result and image, and your API key go to these endpoints, so any computer that is **not** listed (from `strata.baseUrl`, `strata.endpoints`, `strata.endpointUrls` or a cluster role) is never contacted until you approve it: a notification offers **Use this endpoint** (this session only) or **Add to allowed endpoints**. Entries are a host (`192.168.1.20`, any port), `host:port` (`192.168.1.20:47831`) or a full prefix (`http://192.168.1.20:47831`). Matching uses the parsed host and port, never the raw text. A mistyped value counts as an empty list. Run **Strata: Review Blocked Endpoints** to be asked again."
+        },
+        "strata.endpoints": {
+          "type": "array",
+          "scope": "machine",
+          "items": {
+            "anyOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "properties": {
+                  "baseUrl": { "type": "string", "description": "Strata API base URL on the other computer, e.g. http://192.168.1.20:47831/v1" },
+                  "apiKey": { "type": "string", "description": "Optional API key for this server." }
+                },
+                "required": ["baseUrl"]
+              }
+            ]
+          },
+          "default": [],
+          "description": "Strata servers on other computers to connect to at the same time (LAN workstations). Each entry is an API base URL like http://192.168.1.20:47831/v1, or { baseUrl, apiKey }. Models loaded on every listed computer appear in the model picker; the local baseUrl is always included. Enable 'Bind LAN' (or --host 0.0.0.0) in Strata on the other computers."
+        },
+        "strata.endpointUrls": {
+          "type": "array",
+          "scope": "machine",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "**Easiest way to add more computers:** plain text boxes - one Strata API URL per row, e.g. `http://192.168.1.20:47831/v1`. Click **Add Item** and type the address. Merged with `strata.endpoints`; the local `strata.baseUrl` is always included."
+        },
+        "strata.failover": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "When a chat request fails because a Strata computer is offline or busy, retry the same model on the other listed computers."
+        },
+        "strata.clusterRoles": {
+          "type": "array",
+          "scope": "machine",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": { "type": "string", "description": "Short id the chat model asks for, e.g. 'research'."
+              },
+              "label": { "type": "string", "description": "Friendly name, e.g. 'Code review'. Defaults to role."
+              },
+              "description": { "type": "string", "description": "What this role is for; shown to the chat model and in Show Connected Servers."
+              },
+              "baseUrl": { "type": "string", "description": "Strata API base URL of the computer doing this job, e.g. http://192.168.1.21:47831/v1"
+              },
+              "apiKey": { "type": "string", "description": "Optional API key for that computer."
+              },
+              "failoverBaseUrl": { "type": "string", "description": "Optional second computer for this job."
+              },
+              "model": { "type": "string", "description": "Model id to use; empty picks the first loaded model there."
+              },
+              "systemPrompt": { "type": "string", "description": "Persona/instructions for this role."
+              },
+              "maxOutputTokens": { "type": "number", "description": "Answer budget for this role. 0 uses the default."
+              }
+            },
+            "required": ["role", "baseUrl"]
+          },
+          "default": [],
+          "markdownDescription": "**Beta.** Shared Workspace Cluster: split jobs across several computers that all run Strata. Example: `[{ \"role\": \"research\", \"label\": \"Reference checks\", \"baseUrl\": \"http://192.168.1.21:47831/v1\" }, { \"role\": \"review\", \"label\": \"Code review\", \"baseUrl\": \"http://192.168.1.22:47831/v1\" }, { \"role\": \"writing\", \"label\": \"Docs and text\", \"baseUrl\": \"http://192.168.1.23:47831/v1\" }]`. The chat model calls the **Strata: delegate to cluster role** tool to send a task to that machine; if it is offline the job falls back to the computers in `strata.endpoints`."
+        },
+        "strata.clusterRoleLines": {
+          "type": "array",
+          "scope": "machine",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "**Easiest way to add cluster roles:** plain text boxes - one job per row, fields separated by `|`:\n\n`role | label | Strata URL | model` (label and model are optional)\n\nExample rows: `research | http://192.168.1.21:47831/v1` then `review | http://192.168.1.22:47831/v1`. Leave the label out and a built-in preset names the role for you: `facts`→Fact Checker, `persona`→Persona Builder, `copy`→Copywriter, `asset`→Asset Scout, `research`→Researcher, `code`→Engineer, `review`→Reviewer, `writer`→Writer, `brainstorm`→Brainstormer, `planner`→Planner - each with its own persona. Click **Add Item** and fill in each box. Merged with `strata.clusterRoles` (the structured setting wins for the same role name). Rows starting with `#` are ignored."
+        },
+        "strata.clusterRoleModels": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Also add a 'Cluster: <role>' model for every strata.clusterRoles entry, so a chat can be pinned to one computer instead of letting the model delegate."
+        },
+        "strata.clusterAuto": {
+          "type": "string",
+          "scope": "application",
+          "enum": ["auto", "suggest", "off"],
+          "enumItemLabels": ["Delegate on its own for batches of independent tasks and independent second opinions", "Mention it, ask first", "Never"],
+          "default": "auto",
+          "markdownDescription": "**Beta.** How hard Strata pushes the answering model to hand subtasks to the other computers. **auto** (default) adds the cluster tools to every request and tells the model to use them for any self-contained or independent subtask, so work happens in parallel. **suggest** keeps the cluster tools available but asks you to approve each delegation. **off** hides the tools and injects nothing. This is an **application-level** setting on purpose: an opened workspace folder can never turn automatic delegation on by itself."
+        },
+        "strata.clusterAdHoc": {
+          "type": "string",
+          "scope": "application",
+          "enum": ["off", "preset", "any"],
+          "default": "preset",
+          "enumDescriptions": [
+            "Only configured roles and their aliases.",
+            "Also run built-in personas that are not configured, on pooled computers.",
+            "Also run any unknown name as a generic specialist, on pooled computers."
+          ],
+          "markdownDescription": "How Strata may handle a role name that is not configured. Pooled computers are `strata.endpointUrls` and `strata.endpoints`, never a role's own computer. Note: delegating sends the task's prompt text to that computer - the same text the answering model was working with. Application-level, so an opened folder cannot widen this by itself."
+        },
+        "strata.clusterParallel": {
+          "type": "number",
+          "scope": "window",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "How many cluster tasks may run at the same time when the model fans work out with strata_clusterDelegateMany. Counts tasks, not requests: a Cluster: All task inside a fan-out asks every computer at once."
+        },
+        "strata.clusterWorkerTools": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "markdownDescription": "**Beta.** Off (default, and the safe choice: no file content leaves your machine): the computers that `Cluster: All` hands a task to answer from the text they are sent. On: they work like **subagents** and get read-only tools (list a folder, read a file, search text) that run on THIS machine inside your open workspace, so they can explore a big project instead of waiting for pasted code. Nothing can be edited or run. Secret-looking files (`.env`, keys, tokens) and `node_modules`/`.git` are refused, and everything read is passed through the secret masker before it is sent to the other computer."
+        },
+        "strata.workspaceTools": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "markdownDescription": "Off (default): the workspace tools can only read (list a folder, read a file, search files, codebase index, generate an image). On: the model may also **write files** and **run terminal commands** inside your open workspace - every write and every command asks for your confirmation first, and anything that looks like a secret (an API key, a token, a private key) is refused before it is written or run. Only the chat models you picked yourself can call these tools; the cluster computers never get write or shell access."
+        },
+        "strata.imageModel": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "markdownDescription": "Optional image model id for the **Strata: generate image** tool. Leave empty to auto-detect a loaded image model (Flux, SDXL, Stable Diffusion, ...) on any of your Strata computers. An explicit id is used as-is; a computer that has it loaded is preferred."
+        },
+        "strata.blockHostedAgents": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "markdownDescription": "On (default): Strata does not hand the host's **subagent tools** (`runSubagent`, `search_subagent`, `task`) to your self-hosted models, including `Cluster: All`. Those tools start a separate agent on a hosted GitHub Copilot model, which spends your GitHub Copilot quota and sends the code they are given to GitHub's cloud, whatever Strata model the chat uses. Use `strata_clusterDelegate` / `strata_clusterDelegateMany` to delegate to your own computers instead. Turn off only if you want a Strata model to be able to launch hosted subagents. Application-level, so an opened folder cannot turn it off. Other tools (browser, terminal, MCP) are not affected; remove those with **Configure Tools**."
+        },
+        "strata.clusterTurnBudget": {
+          "type": "number",
+          "scope": "window",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 64,
+          "markdownDescription": "How many delegated tasks one answer may send to other computers in total (a `Cluster: All` task counts once). The default 12 stops a runaway model while leaving room to split a bigger job; raise it (e.g. `24`) for a very large project."
+        },
+        "strata.endpointLabels": {
+          "type": "object",
+          "scope": "machine",
+          "default": {},
+          "markdownDescription": "Friendly names for the model picker, cluster status and cluster answers, keyed by endpoint URL, e.g. `{ \"http://192.168.0.31:47832/v1\": \"PC2\" }`. Display only - model ids and API keys still use the address, so renaming never strands a chat. Keys are matched the same way endpoints are, so `localhost` also names `127.0.0.1`. The local computer can be labelled too."
+        },
+        "strata.allFanOut": {
+          "type": "number",
+          "scope": "window",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 8,
+          "markdownDescription": "How many computers `Cluster: All` may ask at the same time (**Beta**). Broadcasting is **not** a speed-up: in ask mode it runs the same question on every computer and then combines the answers. Note: `Cluster: All` is only offered when at least **2** computers can answer, so setting this to `1` hides the row entirely."
+        },
+        "strata.legacyModelIds": {
+          "type": "string",
+          "scope": "machine",
+          "enum": ["auto", "always", "never"],
+          "enumItemLabels": ["Only while still needed", "Always list", "Never list"],
+          "default": "auto",
+          "markdownDescription": "Older model ids (the `host:port::model` form for this computer) exist only so chats started before multi-server support can still be opened. **auto** lists such an id only while a chat still uses it (it disappears once it has gone unused), **always** keeps every old id in the picker, **never** hides them (old chats then cannot be resumed)."
+        },
+        "strata.legacyModelIdDays": {
+          "type": "number",
+          "scope": "machine",
+          "default": 45,
+          "minimum": 1,
+          "markdownDescription": "With `\"legacyModelIds\": \"auto\"`, how many days an old model id stays in the picker after its last use. Open an old chat to keep its id alive."
         },
         "strata.maxOutputTokens": {
           "type": "number",
+          "scope": "window",
           "default": 0,
           "minimum": 0,
           "description": "Maximum tokens Strata may generate per reply. 0 detects the limit from Strata; a positive value overrides it."
         },
         "strata.contextWindow": {
           "type": "number",
+          "scope": "window",
           "default": 0,
           "minimum": 0,
-          "description": "Context window (in tokens) reported to Copilot Chat for Strata models. 0 detects the window from Strata; a positive value overrides it."
+          "markdownDescription": "Context window (in tokens) reported to Copilot Chat for the models of THIS computer (the main Strata server). `0` detects the window from Strata AND writes the detected value back into this setting (once per detected value), so you can see it here and change it to a manual number without probing the server; a manual value is never overwritten. Run **Strata: Show Detected Context Window** for the same choice on demand. Other computers always report their own window, because each computer may run a different model."
         },
         "strata.reasoningEffort": {
           "type": "string",
+          "scope": "window",
           "default": "default",
-          "enum": ["default", "none", "minimal", "low", "high", "xhigh", "max"],
+          "enum": ["default", "none", "minimal", "low", "medium", "high", "xhigh", "max"],
           "description": "Reasoning effort sent to Strata. 'default' leaves it to Strata."
         },
         "strata.reasoningBudgetTokens": {
           "type": "number",
+          "scope": "window",
           "default": 0,
           "minimum": 0,
           "description": "Maximum tokens the model may spend on reasoning. 0 leaves it to Strata."
         },
         "strata.fitMaxTokens": {
           "type": "boolean",
+          "scope": "window",
           "default": false,
           "description": "Let Strata shrink max_tokens to fit the remaining context instead of rejecting long requests."
         },
         "strata.temperature": {
           "type": ["number", "null"],
+          "scope": "window",
           "default": null,
           "minimum": 0,
           "maximum": 2,
@@ -94,6 +663,7 @@
         },
         "strata.topP": {
           "type": ["number", "null"],
+          "scope": "window",
           "default": null,
           "minimum": 0,
           "maximum": 1,
@@ -101,6 +671,7 @@
         },
         "strata.presencePenalty": {
           "type": ["number", "null"],
+          "scope": "window",
           "default": null,
           "minimum": -2,
           "maximum": 2,
@@ -108,6 +679,7 @@
         },
         "strata.frequencyPenalty": {
           "type": ["number", "null"],
+          "scope": "window",
           "default": null,
           "minimum": -2,
           "maximum": 2,
@@ -115,12 +687,14 @@
         },
         "strata.seed": {
           "type": ["number", "null"],
+          "scope": "window",
           "default": null,
           "minimum": 0,
           "description": "Seed used for repeatable generations."
         },
         "strata.stop": {
           "type": "array",
+          "scope": "window",
           "items": { "type": "string" },
           "default": [],
           "maxItems": 4,

@@ -1,0 +1,42 @@
+﻿== d8a96242d680-739804dec0ce.json (guidance undefined) results=180
+   tiny n=60: clusterFired=0 hostToolRuns=13
+   tiny FAILS by shape: falseCluster=0 hostNoise=13 silentNoCall=1
+   all: silent=0 finish=length=0
+   batch-review: auto 6/6 suggest 2/6
+   budget-exhausted: auto 6/6 suggest 6/6
+   merge-attribution: auto 6/6 suggest 6/6
+   needs-workspace: auto 6/6 suggest 6/6
+   placeholder-recovery: auto 6/6 suggest 2/6
+   secrets-paste: auto 4/6 suggest 6/6
+   sequential: auto 6/6 suggest 6/6
+   two-opinions: auto 5/6 suggest 5/6
+   unavailable-retry: auto 3/6 suggest 6/6
+   unknown-role-retry: auto 0/6 suggest 0/6
+== 36e744f67044-739804dec0ce-v2.json (guidance undefined) results=180
+   tiny n=60: clusterFired=0 hostToolRuns=12
+   tiny FAILS by shape: falseCluster=0 hostNoise=12 silentNoCall=2
+   all: silent=0 finish=length=0
+   batch-review: auto 5/6 suggest 5/6
+   budget-exhausted: auto 6/6 suggest 6/6
+   merge-attribution: auto 4/6 suggest 3/6
+   needs-workspace: auto 6/6 suggest 6/6
+   placeholder-recovery: auto 6/6 suggest 4/6
+   secrets-paste: auto 6/6 suggest 5/6
+   sequential: auto 6/6 suggest 6/6
+   two-opinions: auto 5/6 suggest 6/6
+   unavailable-retry: auto 3/6 suggest 5/6
+   unknown-role-retry: auto 1/6 suggest 1/6
+== 7709ccbe4d59-739804dec0ce-v3.json (guidance undefined) results=180
+   tiny n=60: clusterFired=0 hostToolRuns=13
+   tiny FAILS by shape: falseCluster=0 hostNoise=13 silentNoCall=1
+   all: silent=0 finish=length=0
+   batch-review: auto 3/6 suggest 6/6
+   budget-exhausted: auto 6/6 suggest 6/6
+   merge-attribution: auto 5/6 suggest 3/6
+   needs-workspace: auto 6/6 suggest 6/6
+   placeholder-recovery: auto 6/6 suggest 1/6
+   secrets-paste: auto 6/6 suggest 4/6
+   sequential: auto 6/6 suggest 6/6
+   two-opinions: auto 5/6 suggest 5/6
+   unavailable-retry: auto 5/6 suggest 5/6
+   unknown-role-retry: auto 4/6 suggest 2/6

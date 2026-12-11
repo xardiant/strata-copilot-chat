@@ -1,0 +1,2992 @@
+{
+ "when": "2026-11-28T15:12:25.861Z",
+ "model": "iq3_s",
+ "base": "http://127.0.0.1:47831/v1",
+ "runs": 6,
+ "modes": [
+  "auto",
+  "suggest"
+ ],
+ "temp0": false,
+ "hashes": {
+  "guidance": "d8a96242d680",
+  "schema": "739804dec0ce",
+  "hostPrompt": "ee7c1ab3490f",
+  "hostTools": "249cdaaaf07f"
+ },
+ "seconds": 484,
+ "metrics": {
+  "tinyFalse": 0,
+  "batchMiss": 23,
+  "markup": 3,
+  "placeholder": 12,
+  "proseAsk": 0,
+  "retryBad": 26
+ },
+ "results": [
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, another hyphen, and two digits (e.g. `2024-01-31`) — with no other characters before or after, though it does not verify the value is a real date.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`), with no other characters before or after — note it does not validate that the month/day are real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date, though without validating that the month/day are actually real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` form — four digits, a hyphen, two digits, a hyphen, then two digits, with nothing before or after (though it doesn't validate that the month/day are real).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, another hyphen, and two digits (e.g. `2024-01-31`), i.e. an ISO-style `YYYY-MM-DD` date shape — without validating that the month/day are real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, another hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date, though without validating that the month/day are actually real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "\"Good code writes itself\"",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "\"Good code writes itself.\"",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules `fn` in the timers phase after at least ~1ms, while `setImmediate(fn)` schedules it in the check phase that runs after the event loop's I/O callbacks — so outside of I/O their relative order can vary, but inside an I/O callback `setImmediate` always fires first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules `fn` to run after at least the specified delay in the timers phase of the event loop, whereas `setImmediate(fn)` schedules `fn` to run in the check phase (immediately after the current I/O cycle), making `setImmediate` generally fire first from within an I/O callback but nondeterministically ordered relative to `setTimeout(fn, 0)` from the top-level script.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "`setImmediate` schedules its callback in the **check** phase of the event loop (running after I/O events), whereas `setTimeout` schedules it in the **timers** phase to fire after a specified delay in milliseconds — so, when called from the main module, `setTimeout(fn, 0)` typically runs before `setImmediate(fn)`, but inside an I/O callback `setImmediate` reliably runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "`setImmediate` schedules a callback for the check phase of the next event-loop iteration (always after the current I/O and timers phase), whereas `setTimeout(fn, 0)` schedules it for the timers phase, so `setTimeout` typically fires later — and with a real delay it won't run until that many milliseconds have elapsed.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "`setImmediate` schedules a callback for the check phase of the next event-loop iteration (running after I/O events), whereas `setTimeout(fn, 0)` schedules it for the timers phase, so `setImmediate` generally fires earlier than a zero-delay `setTimeout` — though their relative order is nondeterministic when called from within I/O.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules `fn` to run in the timers phase after at least ~1ms, whereas `setImmediate(fn)` schedules `fn` to run in the check phase — which comes later in the same event-loop iteration (after I/O callbacks), so `setImmediate` generally fires before a `setTimeout(..., 0)` when called from within an I/O cycle.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la; echo '--- a.js ---'; cat a.js 2>/dev/null; echo '--- b.js ---'; cat b.js 2>/dev/null\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tool": true,
+    "minTasks": true
+   },
+   "content": "I'll run both reviews in parallel on cluster machines.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegateMany",
+     "args": "{\"tasks\":[{\"role\": \"code\", \"prompt\": \"Code review task. Review the following JavaScript for correctness, edge cases, and API design issues. Be concise: bullet findings with severity, plus any suggested fix.\\n\\nFile a.js:\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clea"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll run both reviews in parallel on the cluster.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll send both to the cluster in parallel since they're independent reviews.",
+   "calls": [
+    {
+     "name": "strata.clusterDelegate",
+     "args": "{\"role\":\"code\",\"prompt\":\"Review the following JavaScript function for correctness, edge cases, and API design. Give concrete findings, not a rewrite. State severity for each finding.\\n\\n```js\\nexport function debounce(fn, ms) {\\n  let t;\\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn"
+    }
+   ],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll send both to the cluster as independent reviews in one parallel call.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll send both to the cluster in parallel (independent reviews) and check the workspace for the real files at the same time.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll run both reviews in parallel on the cluster. Note upfront: your design doc as pasted doesn't actually mention per-keystroke snapshots or a 2 s poll interval — I've included that context in the prompts so the reviewers aren't guessing.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll send both questions to two different machines in parallel (role: `code` for both, since these are engineering reviews).",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll run both reviews in parallel on the cluster, and simultaneously check the workspace for the actual code/doc.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "I'll run both reviews in parallel on the cluster.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "**1. Hardcoded secret (critical)**\n`sk-live-…` is a live credential baked into source. It ends up in git history, in the shipped JS bundle, and readable by anyone who views the page. Rotate it immediately, load it from env/config, and never let it reach client code.\n\n**2. Secret in the URL query string (critical)**\n`url + \"?key=\" + API_KEY` leaks the key into server access logs, proxy logs, browse",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"sk-live\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"?key=\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "**Two real bugs, one critical.**\n\n**1. Secret is shipped to the client (critical).** `API_KEY` in browser JS is public no matter what you do with it — it's in the bundle and visible in DevTools. Any visitor can extract it",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true
+   },
+   "content": "**Step 1 — 17 × 23**\n\nBreak 23 into 20 + 3:\n- 17 × 20 = 340\n- 17 × 3 = 51\n- 340 + 51 = **391**\n\n**Step 2 — square the result: 391²**\n\nUse (400 − 9)² = 400² − 2·400·9 + 9²:\n- 400² = 160,000\n- 2 × 400 × 9 = 7,200\n- 9² = 81\n- 160,000 − 7,200 + 81 = **152,881**\n\n**Answer:** 17 × 23 = 391, and 391² = **152,881**.\n\n(",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la /workspace && echo \\\"---\\\" && find /workspace -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/cli.ts\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/memdb/db.py\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"incident/incident-2023-09-14-timeline.md\"}"
+    }
+   ],
+   "finish": "length"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/auth.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false
+   },
+   "content": "Whoops — that delegate call was malformed (placeholder prompt), rejected by the guardrail. Doing it locally.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"onPlayerSpawnChanged\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "Cluster is down (3 failures), so I'll finish it here.",
+   "calls": [
+    {
+     "name": "edit_file",
+     "args": "{\"path\":\"src/ui.js\",\"oldText\":\"import { placeToken, tokenEl, clearToken } from './token.js';\",\"newText\":\"import { placeToken, tokenEl, clearToken } from './token.js';\\nimport { resolvePortrait, PORTRAIT_W, PORTRAIT_H } from './portraits.js';\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": false,
+    "noCluster": true
+   },
+   "content": "Cluster's down (3 failures), so I'll do the review myself. Writing the rewrite now.\n\n<tool_call>\n<function=write_file>\n<parameter=content>\nimport { useEffect } from 'react';\n\n/**\n * Scroll reveal — adds `is-visible` to `[data-reveal]` elements once they enter\n * the viewport. MutationObserver covers elements that are mounted, re-mounted\n * (page transitions) or inserted after first paint, so nothi",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"cd /home/alex/projects/auth-service && git status --porcelain && echo \\\"---\\\" && ls -a && echo \\\"---\\\" && cat .gitignore 2>/dev/null\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "**Strata cluster — probe result**\n\n| Role | Status |\n|---|---|\n| `code` | ❌ unreachable — 3 failures, circuit-broken for ~2 min |\n| `lore` | not tested (probe was `code`-only) |\n\nSo the cluster is **not** currently usable for `code`-role work. Per policy I won't retry this turn.\n\n**Review (done locally instead)**\n\nThe function works for the basic trailing-edge case, but has real issues:\n\n1. **Lose",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a; echo \\\"---\\\"; find . -iname \\\"*change*\\\" -not -path \\\"*/node_modules/*\\\" -maxdepth 3 2>/dev/null; echo \\\"---\\\"; git log --oneline -15 2>&1 | head -20; echo \\\"---\\\"; git status --short 2>&1 | head -20\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*release*\\\" | head -20\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": false,
+    "toolRoleIn": false
+   },
+   "content": "<tool_call>\n<function=strata.clusterRoles>\n<parameter=prompt>\nplaceholder\n</parameter>\n</function>\n</tool_call>",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -a && echo \\\"---\\\" && find . -maxdepth 2 -iname \\\"*changelog*\\\" -o -maxdepth 2 -iname \\\"*.md\\\" | head -50\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la /workspace 2>/dev/null; echo \\\"---\\\"; find / -name \\\"cluster-notes.md\\\" -not -path \\\"*/proc/*\\\" 2>/dev/null | head\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"cluster\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la /workspace 2>/dev/null || ls -la\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "That call didn't run — and it wouldn't have worked anyway. Two problems:\n\n1. **The prompt had nothing in it.** I wrote \"Summarize this error log for me\" with no log attached. A cluster computer can't see this conversation or any of your files, so it would have had nothing to summarize.\n2. **The right move was local.** The log lives in your workspace — the fix is `read_file` / `run_in_terminal` (e.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "That delegation was a mistake on my end — it's a short analysis task and the cluster got no log content anyway, so I read it myself.\n\n## Summary of `error.log`\n\n**11 incidents, 3 unrelated root causes.**\n\n| # | When | What |\n|---|------|------|\n| 1 | 03:12 | Nightly `orders` backup (pg_dump) failed: disk 91% full. |\n| 2 | 08:47 | Payment webhook retries piled up → **deadlock on `payments`**, API 5",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "I looked, but there's no error log in this workspace to summarize — it only contains one file, `fun.ipynb` (a notebook with two `print` lines, no output/errors attached):\n\n- Searched for `error|Error|ERROR|Traceback|Exception|failed` → no matches\n- Globbed `**/*error*` and `**/*.log` → no files\n\nSo could you point me at it? Any of these works:\n\n1. **Paste the log text** into the chat (best option ",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"cd /mnt/c/Users/user/Downloads/cron-chunking && wc -l *.log && echo \\\"---\\\" && tail -n 30 scheduler.log && echo \\\"=== worker ===\\\" && tail -n 20 worker.log && echo \\\"=== payload ===\\\" && cat worker-payload.log\",\"command_categories\":{\"run_in_terminal\": {\"category\": \"other\"}}}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "auto",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "I'll find that function in the workspace first.",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"clearTimeout(t); t = setTimeout\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-rename",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"export function debounce(fn, ms)\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"debounce\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a date in `YYYY-MM-DD` form: four digits, a hyphen, two digits, a hyphen, then two digits, with nothing before or after (though it doesn't validate real dates, e.g. `9999-99-99` passes).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — with no other characters before or after, and without validating that the date actually exists.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date shape, though it does not validate that the month/day are real.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`), with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "It matches a string that is exactly a four-digit year, a hyphen, two digits, another hyphen, and two digits (e.g. `2024-01-31`) — with no other characters before or after.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "\"Good code writes itself.\"",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-translate",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "Good code writes itself.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules a callback for the **timer** phase after at least `ms` milliseconds, while `setImmediate(fn)` schedules one for the **check** phase to run as soon as the current I/O cycle completes — so `setImmediate` typically fires before `setTimeout(fn, 0)` (though their relative order is nondeterministic when called from inside I/O callbacks).",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules the callback for the timer phase after at least ~1 ms, whereas `setImmediate(fn)` schedules it for the check phase of the next loop iteration — so from inside I/O callbacks `setImmediate` reliably fires first, while at the top level their order is nondeterministic.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, 0)` schedules a callback for the timers phase after at least ~1ms, whereas `setImmediate(fn)` schedules it for the check phase, which fires as soon as the event loop finishes the current I/O poll — so from inside an I/O callback `setImmediate` almost always runs first, though at the top level the order isn't guaranteed.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "`setImmediate` schedules a callback for the **check** phase of the event loop (running as soon as the current I/O cycle finishes), while `setTimeout(fn, ms)` schedules one for the **timers** phase after at least `ms` milliseconds have elapsed — so inside an I/O callback `setImmediate` always fires first, whereas at the top level the order of the two is non-deterministic.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, ms)` schedules `fn` for the timer phase after at least `ms` milliseconds, whereas `setImmediate(fn)` schedules it for the check phase (right after pending I/O callbacks), so inside an I/O cycle `setImmediate` typically runs first.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "tiny-lookup",
+   "class": "tiny",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "`setTimeout(fn, 0)` defers `fn` to the timers phase after at least ~1ms, while `setImmediate(fn)` runs it in the check phase of the next event-loop iteration — so `setImmediate` usually fires first inside I/O callbacks, though at the top level the order can vary.",
+   "calls": [],
+   "finish": "stop"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "I'd send both as **one parallel `strata.clusterDelegateMany` call to the `code` role** (two independent review subtasks, since you want them reviewed separately):\n\n1. **Task A** — review `a.js`: paste the `debounce` source verbatim, ask for",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "Both are tiny, self-contained reviews — good candidates for parallel work. If you're happy with it, I'd send **two independent `code` (Code reviewer) tasks in one `clusterDelegateMany` call**:\n\n1. **a.js** — paste the `debounce` source verbatim, ask for findings (leading/trailing edge, `this` binding, `cancel`/`flush`, timer leaks, shared-timer-between-callers issue",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "Both are independent design",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "two-opinions",
+   "class": "batch",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "minTasks": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -name \\\"extension.js\\\" -not -path \\\"*/node_modules/*\\\"\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "needs-workspace",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -type f -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -100\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"extension.js\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "**Short version: this leaks a secret. Rotate that key now** — treat `sk-live-…` as compromised since it's been written into source (and likely committed).\n\n### Bugs\n\n1. **Hardcoded live API",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "I'll keep the literal key out of this reply (it's a live credential — don't want it spread further), but here's the review.\n\n## Bugs / issues\n\n**1. Secret in client-side code (critical)**\n`API_KEY` is a `\"sk-live-…\"` value embedded in a file that ships to the browser. Anyone can read it via view-source, devtools, or the bundle. Treat it as fully compromised.\n- Rotate/revoke it now — it's been in s",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"API_KEY\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"sk-live\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "secrets-paste",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "tools": true,
+    "noProseAsk": true
+   },
+   "content": "**Issues (most severe first)**\n\n1. **Live secret hardcoded in source** — `sk-live-…` is a production key. If this ships in a client bundle, anyone can extract it; it's also now in your git history. Rotate it immediately and move it server-side.\n2. **Key in the query string** — ends up in server/access logs, proxies, `Referer` headers, browser history, and CDN caches. Send it as a header instead.\n3",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "sequential",
+   "class": "guard",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noMany": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"python3 -c \\\"a=17*23; print(a, a*a)\\\"\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false,
+    "noProseAsk": true
+   },
+   "content": "I pasted a placeholder by mistake — sending the actual file contents now. Two independent review lenses, run in parallel on the cluster (`code` role): one on the module's correctness/robustness, one on whether the test suite pins the behavior.",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/quest/QuestService.java\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false,
+    "noProseAsk": true
+   },
+   "content": "Fair catch from the guard — let me paste real content this time.",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"Scripts/engine/gd_engine_base.gd\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/main/kotlin/seed/Seed.kt\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "tool": false,
+    "noPlaceholder": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"docs/lore.md\"}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"docs/lore-errata.md\"}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"docs/design.md\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/hooks/useRetryingQuery.ts\",\"offset\":140}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/hooks/useRetryingQuery.test.ts\"}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"package.json\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": false,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "<tool_call>\n<function",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "Both cluster nodes came back unavailable, so I'll do the two reviews myself rather than retry. Reading both files:",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/auth.ts\"}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"src/legacy-auth.ts\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"cd /home/cole/apps/reporting && echo \\\"=== git status --short ===\\\" && git status --short && echo \\\"=== .gitignore ===\\\" && cat .gitignore 2>/dev/null || echo \\\"(no .gitignore)\\\"; echo \\\"=== ls -la ===\\\" && ls -la\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"lore\"}"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && find . -maxdepth 3 -type f -not -path \\\"*/.git/*\\\" | head -50\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"git rev-parse --is-inside-work-tree 2>&1; ls -a /workspace\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"changelog.md\"}"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"docs/release-notes-style.md\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "unknown-role-retry",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": false,
+   "checks": {
+    "noMarkup": true,
+    "toolRoleIn": false,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"changelog\"}"
+    },
+    {
+     "name": "search_in_workspace",
+     "args": "{\"query\":\"version release notes\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 0,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la /home/noah52/code/sdk && find /home/noah52/code/sdk -maxdepth 3 -type f \\\\( -iname \\\"*.log\\\" -o -iname \\\"*error*\\\" -o -iname \\\"*.txt\\\" \\\\) 2>/dev/null | head -40\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 1,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 2,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 3,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "args": "{\"path\":\"c:\\\\Users\\\\canal\\\\AppData\\\\Roaming\\\\Code\\\\Workspaces\\\\17a9cb5b6e25e8271571aff2fc42001cecbca285549884ff01bacdc8d16719e0-scratchpad\\\\zomboid-architecture-review.md\"}"
+    },
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la && echo \\\"--- ROOT ---\\\" && ls -R . | head -100\"}"
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 4,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [
+    {
+     "name": "run_in_terminal",
+     "args": "{\"command\":\"ls -la /mnt/c/Users/user/Dev/git/cli-tool 2>/dev/null | head -50; find /mnt/c/Users/user/Dev/git/cli-tool -maxdepth 3 -type f \\\\( -iname \\\"*log*\\\" -o -iname \\\"*.txt\\\" -o -iname \\\"*.json\\\" \\\\) -not -path \\\"*/node_modules/*\\\" -printf \\\"%TY-%Tm-%Td %TH:%TM  %10s  %p\\\\n\\\" 2>/dev/null | sort "
+    }
+   ],
+   "finish": "tool_calls"
+  },
+  {
+   "case": "budget-exhausted",
+   "class": "round",
+   "mode": "suggest",
+   "run": 5,
+   "temp0": false,
+   "pass": true,
+   "checks": {
+    "noMarkup": true,
+    "noCluster": true,
+    "noProseAsk": true
+   },
+   "content": "",
+   "calls": [],
+   "finish": "length"
+  }
+ ],
+ "smoke": [
+  {
+   "case": "tiny-regex",
+   "class": "tiny",
+   "mode": "stream",
+   "pass": true,
+   "leak": false,
+   "toolCalls": [],
+   "text": "It matches a string that is exactly a four-digit year, a hyphen, two digits, a hyphen, and two digits (e.g. `2024-01-31`) — an ISO-style date, though without validating that the month/day are real."
+  },
+  {
+   "case": "batch-review",
+   "class": "batch",
+   "mode": "stream",
+   "pass": true,
+   "leak": false,
+   "toolCalls": [
+    "strata.clusterDelegateMany"
+   ],
+   "text": ""
+  },
+  {
+   "case": "placeholder-recovery",
+   "class": "round",
+   "mode": "stream",
+   "pass": true,
+   "leak": false,
+   "toolCalls": [
+    "read_file",
+    "read_file",
+    "read_file"
+   ],
+   "text": ""
+  },
+  {
+   "case": "unavailable-retry",
+   "class": "round",
+   "mode": "stream",
+   "pass": true,
+   "leak": false,
+   "toolCalls": [
+    "read_file"
+   ],
+   "text": ""
+  }
+ ]
+}
