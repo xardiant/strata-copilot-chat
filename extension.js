@@ -123,7 +123,7 @@ function getSettings() {
         legacyModelIdDays: cfg.get('legacyModelIdDays') || 45,
         // 0 means "detect from Strata"; a positive value is an explicit override.
         maxOutputTokens: cfg.get('maxOutputTokens') || 0,
-        contextWindow: cfg.get('contextWindow') || 0,
+        contextWindow: manualContextWindow(cfg.get('contextWindow')),
         reasoningEffort: cfg.get('reasoningEffort') || 'default',
         reasoningBudgetTokens: cfg.get('reasoningBudgetTokens') || 0,
         fitMaxTokens: cfg.get('fitMaxTokens') === true,
@@ -4783,23 +4783,38 @@ const CTX_AUTOFILL_KEY = 'strata.contextWindow.autofill';
 // The promise of the in-flight (or last) auto-fill, kept so a refresh can await it (tests do).
 let contextWindowAutoFillPromise = null;
 
+// The setting as the extension must read it: a number the user typed, or 0 for auto. A value that
+// equals the one this extension last wrote itself is still "auto" - otherwise the written number
+// would look like a manual override and pin the old model's window after a model switch.
+function manualContextWindow(raw) {
+    const value = Number(raw);
+    if (!(value > 0))
+        return 0;
+    return stateStore && stateStore.get(CTX_AUTOFILL_KEY) === value ? 0 : value;
+}
+
 async function autoFillContextWindow(native, models, props) {
-    const current = await vscode.workspace.getConfiguration('strata').get('contextWindow', 0);
-    if (Number(current) > 0)
+    const current = manualContextWindow(await vscode.workspace.getConfiguration('strata').get('contextWindow', 0));
+    if (current > 0)
         return;
     // A model id is optional: null asks for the best window any source reports for the machine.
     // `detected` stays 0 when every source was silent - the 32768 fallback is never written.
     const { detected } = detectModelLimits(native || {}, null, { contextWindow: 0 }, props, listedModelWindow(models));
     if (!(detected > 0))
         return;
-    if (stateStore && stateStore.get(CTX_AUTOFILL_KEY) === detected)
+    const previous = stateStore ? stateStore.get(CTX_AUTOFILL_KEY) : undefined;
+    if (previous === detected)
         return;
     try {
-        await vscode.workspace.getConfiguration('strata').update('contextWindow', detected, vscode.ConfigurationTarget.Global);
+        // Remembered before the write: the settings-changed event it triggers must already see the
+        // new value as auto-filled, not as a manual override.
         if (stateStore)
-            stateStore.update(CTX_AUTOFILL_KEY, detected);
+            await stateStore.update(CTX_AUTOFILL_KEY, detected);
+        await vscode.workspace.getConfiguration('strata').update('contextWindow', detected, vscode.ConfigurationTarget.Global);
     } catch {
         // A failed write must never break the model list; the setting simply stays on auto.
+        if (stateStore)
+            stateStore.update(CTX_AUTOFILL_KEY, previous);
     }
 }
 
@@ -6585,7 +6600,7 @@ async function activate(context) {
             return;
         }
         const probe = await detectContextWindow(ep);
-        const setting = Number(await vscode.workspace.getConfiguration('strata').get('contextWindow', 0)) || 0;
+        const setting = manualContextWindow(await vscode.workspace.getConfiguration('strata').get('contextWindow', 0));
         const fmt = n => n.toLocaleString();
         if (!(probe.detected > 0)) {
             const pick = await vscode.window.showErrorMessage(

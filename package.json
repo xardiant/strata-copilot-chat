@@ -2,7 +2,7 @@
   "name": "strata-copilot-chat",
   "displayName": "Strata for Copilot Chat",
   "description": "Strata for Copilot Chat: run Strata's local OpenAI-compatible models in GitHub Copilot Chat. Text, tool calls, images, reasoning effort, auto-detected limits and automatic reconnect when Strata restarts. Multi-computer clusters, workspace tools and a visible, toggleable context window.",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "publisher": "xardiant",
   "license": "MIT",
   "repository": {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.3
+
+### Fixed
+- **The context window follows a newly loaded model again.** The auto-fill wrote the detected window
+  (e.g. 1M) into `strata.contextWindow`, and from then on that number looked like a manual override:
+  after loading a model with a different window (e.g. 512K) the conversation context and the detected
+  value stayed on the old model's number. A value equal to the one the extension last wrote itself
+  now counts as auto, so it is replaced when the model changes. A number you type yourself is still
+  manual and is never overwritten.
+
 ## 0.6.2
 
 ### Added

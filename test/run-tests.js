@@ -1288,6 +1288,46 @@ function makeStateStore() {
         }
     });
 
+    await test('a model switch updates an auto-filled context window, but a manual value stays', async () => {
+        const originalFetch = globalThis.fetch;
+        const originalGetConfiguration = fakeVscode.workspace.getConfiguration;
+        const store = makeStateStore();
+        ext.__setStateStore(store);
+        cfgValues = {};
+        let window = 1048576;
+        fakeVscode.workspace.getConfiguration = () => ({ get: (key, def) => cfgValues[key] === undefined ? def : cfgValues[key], update: (key, value) => { cfgValues[key] = value; return Promise.resolve(); } });
+        globalThis.fetch = async url => {
+            const u = String(url);
+            if (u.endsWith('/models'))
+                return { ok: true, json: async () => ({ data: [{ id: 'qwen-a', status: 'loaded', context_length: window }] }) };
+            return { ok: false, status: 404, json: async () => ({}) };
+        };
+        const list = async () => {
+            const rows = await new ext.StrataChatProvider().provideLanguageModelChatInformation({ silent: true }, { isCancellationRequested: false });
+            await ext.__contextWindowAutoFillPromise();
+            return rows.find(m => m.id === 'qwen-a').maxContextWindowTokens;
+        };
+        try {
+            assert.strictEqual(await list(), 1048576);
+            assert.strictEqual(cfgValues.contextWindow, 1048576, 'the first model window is written into the setting');
+            window = 524288;
+            ext.__resetPickerProbeCache();
+            assert.strictEqual(await list(), 524288, 'the written value must not pin the old model window');
+            assert.strictEqual(cfgValues.contextWindow, 524288, 'the setting follows the new model');
+            cfgValues.contextWindow = 100000;
+            window = 262144;
+            ext.__resetPickerProbeCache();
+            assert.strictEqual(await list(), 100000, 'a number the user typed is manual and wins');
+            assert.strictEqual(cfgValues.contextWindow, 100000, 'and is never overwritten');
+        } finally {
+            globalThis.fetch = originalFetch;
+            fakeVscode.workspace.getConfiguration = originalGetConfiguration;
+            ext.__setStateStore(null);
+            ext.__resetPickerProbeCache();
+            cfgValues = {};
+        }
+    });
+
     await test('a tool the request never offered is not forwarded to Copilot', async () => {
         const lines = [
             'data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"c1","function":{"name":"strata_workspaceReadFile","arguments":"{\\"path\\":\\"a.txt\\"}"}}]}}]}',
