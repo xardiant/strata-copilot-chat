@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.2
+
+### Added
+- **Remote and web setups are documented and supported.** `extensionKind` now includes
+  `workspace` next to `ui`, so the extension can be installed on the remote/chat host in
+  Remote-SSH sessions and on code-server / VS Code for the Web (universal package, no native
+  dependencies). The READMEs gained a "Remote servers, code-server and VS Code for the Web"
+  section and Troubleshooting entries for the *"The selected model 'strata/...' is not
+  available"* error (extension missing from the remote chat host) and the *"Not allowed
+  (never contacted)"* picker row (`strata.allowedEndpoints`). Refs #2, #3.
+
 ## 0.6.1
 
 ### Added

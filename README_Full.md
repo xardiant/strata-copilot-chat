@@ -23,6 +23,20 @@ Use models served by Strata directly inside GitHub Copilot Chat.
 
 The default endpoint is `http://127.0.0.1:47831/v1`.
 
+## Remote servers, code-server and VS Code for the Web
+
+Copilot Chat runs in a separate extension host from your editor window, so the extension has to be installed **where chat runs**, not only where the window runs. This is the single most common cause of the *"The selected model 'strata/...' is not available"* error.
+
+### Remote-SSH
+
+1. Connect to the server, open the Extensions view and use **Install in SSH: &lt;host&gt;** for *Strata for Copilot Chat*. A plain local install does not register the `strata` vendor in the remote chat host, so the model picker there never sees your models — and a model selected earlier is then refused with `Could not find model ... in local cache`.
+2. Configure the settings **on the remote side**: `strata.baseUrl`, `strata.apiKey` and friends are machine-scoped and do not travel with your local VS Code settings.
+3. If Strata is not running on the same machine as the remote host, add its address to `strata.allowedEndpoints` (the default list only contains `127.0.0.1` and `localhost`), or accept the *Add to allowed endpoints* prompt when it appears.
+
+### code-server and VS Code for the Web (vscode.dev)
+
+The extension declares both `ui` and `workspace` extension kinds and has no native dependencies, so it can run in code-server and VS Code for the Web as well. If the marketplace lookup inside code-server reports that the extension is not available (some builds only query a marketplace that has no entry for it), install the `.vsix` from the [releases page](https://github.com/xardiant/strata-copilot-chat/releases) with **Extensions ▸ … ▸ Install from VSIX...** (or `code-server --install-extension strata-copilot-chat-<version>.vsix`). The same rules as above apply: the `strata.*` settings are configured per machine, and any Strata server that is not the local one must be on `strata.allowedEndpoints`.
+
 ## Features
 
 - Text chat through Strata
@@ -244,6 +258,14 @@ Machine-scoped settings (marked below) never travel through Settings Sync, becau
 | `strata.stop` | `[]` |
 
 ## Troubleshooting
+
+**"The selected model 'strata/...' is not available. Select a different model and try again."** (with `Could not find model ... in local cache` in the log)
+
+The extension is not installed in the extension host where Copilot Chat runs. With Remote-SSH, code-server or VS Code for the Web, chat runs in a separate host: install the extension there (**Install in SSH: &lt;host&gt;**, or **Install from VSIX** in code-server) and set `strata.baseUrl` and the API key on that machine — the settings are machine-scoped. See [Remote servers, code-server and VS Code for the Web](#remote-servers-code-server-and-vs-code-for-the-web).
+
+**"Not allowed (never contacted): ..." in the model picker**
+
+The Strata address is not on `strata.allowedEndpoints` (the default only allows `127.0.0.1` and `localhost`). Add the host there or run **Strata: Review Blocked Endpoints**.
 
 **"The model only supports 128 tools, N tools were not provided to the model."**
 

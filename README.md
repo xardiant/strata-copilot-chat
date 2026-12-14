@@ -18,6 +18,15 @@ Use models served by Strata directly inside GitHub Copilot Chat.
 
 The default endpoint is `http://127.0.0.1:47831/v1`. Models appear automatically and reappear when Strata restarts; **Strata: Refresh Models** reloads the list by hand.
 
+## Remote servers, code-server and VS Code for the Web
+
+Copilot Chat runs in a separate extension host, so the extension must be installed **where chat runs**, not where the window runs:
+
+- **Remote-SSH:** use **Install in SSH: &lt;host&gt;** in the Extensions view, then set `strata.baseUrl` (and the API key) **on the remote side** — settings are machine-scoped and don't travel with your local VS Code. If Strata is not on the remote machine, add its address to `strata.allowedEndpoints` (only `127.0.0.1`/`localhost` are allowed by default).
+- **code-server / VS Code for the Web:** install the extension there too. It's a universal package with no native dependencies, so it installs on any server. If the registry lookup says it is not available, install the `.vsix` from the [releases page](https://github.com/xardiant/strata-copilot-chat/releases) with **Extensions ▸ … ▸ Install from VSIX**.
+
+Symptom of a missing remote install: chat keeps a selected model like `strata/...` but answers *"The selected model ... is not available"* with a `Could not find model ... in local cache` warning — the local install can't serve the remote chat host.
+
 ## What you get
 
 - Text chat, tool calling and image input
