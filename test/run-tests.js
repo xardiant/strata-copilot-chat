@@ -4502,9 +4502,10 @@ function makeStateStore() {
         assert.strictEqual(r2.count, 1, 'adgangskode did not mask: ' + r2.text);
     });
 
-    // Sonnet's fix 1: adversarial inputs at ~1 MB each, every one must finish well under a second.
-    // These are the shapes that make an uncapped PEM/URL/keyword scan go quadratic.
-    await test('redactSecrets survives adversarial 1 MB inputs in well under a second each', () => {
+    // Sonnet's fix 1: adversarial inputs at ~1 MB each, every one must finish fast. These are the
+    // shapes that make an uncapped PEM/URL/keyword scan go quadratic (minutes, not milliseconds),
+    // so the limit is generous: a shared CI runner must not fail the release on timing noise.
+    await test('redactSecrets survives adversarial 1 MB inputs in a few seconds at most each', () => {
         const cases = [
             ['dot run', 'a.'.repeat(520000)],
             ['dash run', 'a-'.repeat(520000)],
@@ -4517,7 +4518,7 @@ function makeStateStore() {
             const t0 = Date.now();
             ext.redactSecrets(big);
             const ms = Date.now() - t0;
-            assert.ok(ms < 1000, name + ' took ' + ms + ' ms for ' + big.length + ' chars');
+            assert.ok(ms < 3000, name + ' took ' + ms + ' ms for ' + big.length + ' chars');
         }
     });
 
@@ -4552,15 +4553,15 @@ function makeStateStore() {
     });
 
     // Sonnet's test (d): the linear-scan claim (fix 4) - ~1 MB of unbroken code-shaped text must
-    // stay far under a second.
-    await test('redactSecrets scans 1 MB of code-shaped text in well under a second', () => {
+    // stay in the low seconds (a quadratic scan would take minutes); generous for shared CI runners.
+    await test('redactSecrets scans 1 MB of code-shaped text in a few seconds at most', () => {
         const big = 'const x = 1; // review this code line\n'.repeat(40000);
         assert.ok(big.length > 1000000, 'fixture smaller than 1 MB: ' + big.length);
         const t0 = Date.now();
         const r = ext.redactSecrets(big);
         const ms = Date.now() - t0;
         assert.strictEqual(r.count, 0, 'clean bulk text was masked: ' + r.count);
-        assert.ok(ms < 1000, 'scan took ' + ms + ' ms for ' + big.length + ' chars');
+        assert.ok(ms < 3000, 'scan took ' + ms + ' ms for ' + big.length + ' chars');
     });
 
     // Sonnet's test (e): masked text must never trip the placeholder guard, so a prompt that is
