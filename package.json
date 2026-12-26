@@ -2,7 +2,7 @@
   "name": "strata-copilot-chat",
   "displayName": "Strata for Copilot Chat",
   "description": "Strata for Copilot Chat: run Strata's local OpenAI-compatible models in GitHub Copilot Chat. Text, tool calls, images, reasoning effort, auto-detected limits and automatic reconnect when Strata restarts. Multi-computer clusters, workspace tools and a visible, toggleable context window.",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "publisher": "xardiant",
   "license": "MIT",
   "repository": {
@@ -178,6 +178,7 @@
       },
       {
         "name": "strata_workspaceRunInTerminal",
+        "when": "config.strata.workspaceTools",
         "toolReferenceName": "runInTerminal",
         "canBeReferencedInPrompt": true,
         "displayName": "Strata: run in terminal",
@@ -226,6 +227,7 @@
       },
       {
         "name": "strata_workspaceWriteFile",
+        "when": "config.strata.workspaceTools",
         "toolReferenceName": "writeFile",
         "canBeReferencedInPrompt": true,
         "displayName": "Strata: write file",
@@ -315,6 +317,7 @@
       },
       {
         "name": "strata_workspaceProposeEdit",
+        "when": "config.strata.workspaceTools",
         "toolReferenceName": "proposeEdit",
         "canBeReferencedInPrompt": true,
         "displayName": "Strata: propose workspace edit",
@@ -390,6 +393,7 @@
       },
       {
         "name": "strata_workspaceGitCommit",
+        "when": "config.strata.workspaceTools",
         "toolReferenceName": "gitCommit",
         "canBeReferencedInPrompt": true,
         "displayName": "Strata: git commit",
@@ -427,6 +431,69 @@
             }
           },
           "required": ["prompt"]
+        }
+      },
+      {
+        "name": "strata_workspaceEditFile",
+        "when": "config.strata.workspaceTools",
+        "toolReferenceName": "replaceInFile",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: edit file",
+        "modelDescription": "Changes an existing workspace file by replacing exact text. Read the file first. Each oldText must occur exactly once; if any edit fails, nothing is changed. Requires the strata.workspaceTools setting; the user confirms every edit.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "File to edit, relative to a workspace root."
+            },
+            "edits": {
+              "type": "array",
+              "description": "Replacements, applied in order.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "oldText": { "type": "string", "description": "Exact text to replace, unique in the file." },
+                  "newText": { "type": "string", "description": "Replacement text." }
+                },
+                "required": ["oldText", "newText"]
+              }
+            }
+          },
+          "required": ["path", "edits"]
+        }
+      },
+      {
+        "name": "strata_workspaceSearchProject",
+        "toolReferenceName": "searchProject",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: search project",
+        "modelDescription": "Finds the parts of the workspace most relevant to a question or a few keywords, ranked, with file paths and line ranges. Use it to find where something is implemented; use search files for exact text or a regular expression.",
+        "tags": ["strata", "workspace"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string", "description": "Keywords or a short question." },
+            "path": { "type": "string", "description": "Folder to search, relative to a workspace root (default: the root)." },
+            "maxResults": { "type": "integer", "description": "1 to 15 (default 6)." }
+          },
+          "required": ["query"]
+        }
+      },
+      {
+        "name": "strata_workspaceWebSearch",
+        "toolReferenceName": "searchWeb",
+        "canBeReferencedInPrompt": true,
+        "displayName": "Strata: web search",
+        "modelDescription": "Searches the web with DuckDuckGo and returns titles, links and snippets. Use it for current information and documentation outside the workspace. Only the query is sent; never put private code or secrets in it. The user confirms every search.",
+        "tags": ["strata", "web"],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string", "description": "The search query." }
+          },
+          "required": ["query"]
         }
       }
     ],
@@ -569,7 +636,7 @@
           "type": "boolean",
           "scope": "application",
           "default": false,
-          "markdownDescription": "Off (default): the workspace tools can only read (list a folder, read a file, search files, codebase index, generate an image). On: the model may also **write files** and **run terminal commands** inside your open workspace - every write and every command asks for your confirmation first, and anything that looks like a secret (an API key, a token, a private key) is refused before it is written or run. Only the chat models you picked yourself can call these tools; the cluster computers never get write or shell access."
+          "markdownDescription": "Off (default): the workspace tools can only read (list a folder, read a file, search files and the project, codebase index, generate an image); web search asks before each query. On: the model may also **write and edit files** and **run terminal commands** inside your open workspace - every write and every command asks for your confirmation first, and anything that looks like a secret (an API key, a token, a private key) is refused before it is written or run. Only the chat models you picked yourself can call these tools; the cluster computers never get write or shell access."
         },
         "strata.imageModel": {
           "type": "string",
@@ -632,7 +699,14 @@
           "scope": "window",
           "default": 0,
           "minimum": 0,
-          "markdownDescription": "Context window (in tokens) reported to Copilot Chat for the models of THIS computer (the main Strata server). `0` detects the window from Strata AND writes the detected value back into this setting (once per detected value), so you can see it here and change it to a manual number without probing the server; a manual value is never overwritten. Run **Strata: Show Detected Context Window** for the same choice on demand. Other computers always report their own window, because each computer may run a different model."
+          "markdownDescription": "Context window (in tokens) reported to Copilot Chat for the models of THIS computer (the main Strata server). `0` (default) detects it from Strata and follows the loaded model; any other number is your manual override. The detected value is shown in the model picker and by **Strata: Show Detected Context Window**, and is not written here. Other computers always report their own window, because each computer may run a different model."
+        },
+        "strata.requestTimeoutSeconds": {
+          "type": "number",
+          "scope": "window",
+          "default": 0,
+          "minimum": 0,
+          "markdownDescription": "Seconds Strata waits for a silent computer before giving up on a request (and trying the next one). `0` (default): never, because a long prompt on a slow computer can take hours. VS Code's agent has its own 10-minute limit; see *Native model HTTP stream timed out* in the README's Troubleshooting."
         },
         "strata.reasoningEffort": {
           "type": "string",

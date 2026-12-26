@@ -1824,6 +1824,11 @@ function modelWindow(models, modelId) {
     return 0;
 }
 
+// The window is part of it: reloading the same model with another context must refresh too.
+function modelSignature(models) {
+    return models.map(m => `${m.id}:${modelWindow(models, m.id)}`).sort().join(',');
+}
+
 // The largest window any listed model reports. Strata's own /models rows
 // carry it as `context_length` (top level) and `meta.n_ctx` (verified against the live host);
 // llama.cpp-style servers use `context_window`/`n_ctx`. `meta.n_ctx_train` stays out of it for
@@ -2319,7 +2324,7 @@ function breakerAdmit(server, trialTtlMs) {
         return 'skip';
     if (st.kind === 'endpoint')
         return 'go'; // the 10-minute park simply expired
-    const ttl = Number.isFinite(trialTtlMs) && trialTtlMs > 0 ? trialTtlMs : BREAKER_TRIAL_TTL_MS;
+    const ttl = trialTtlMs > 0 ? trialTtlMs : BREAKER_TRIAL_TTL_MS;
     if (st.trial && Date.now() - (st.trialAt || 0) < ttl)
         return 'skip';
     return 'trial';
@@ -2329,7 +2334,8 @@ function breakerAdmit(server, trialTtlMs) {
 // hung socket cannot keep the computer un-admittable after the attempt is already gone.
 function trialTtlFor(headerMs) {
     const header = Number.isFinite(headerMs) && headerMs > 0 ? headerMs : RESPONSE_HEADER_TIMEOUT_MS;
-    return header + STREAM_IDLE_TIMEOUT_MS + 30000;
+    // Without a deadline the attempt only ends with an answer or an error, and releases the claim then.
+    return header > 0 && STREAM_IDLE_TIMEOUT_MS > 0 ? header + STREAM_IDLE_TIMEOUT_MS + 30000 : Infinity;
 }
 
 // Escalation DECAYS instead of resetting on the spot (Sonnet's piece-10). A computer that fell over
@@ -2654,6 +2660,8 @@ const BUSY_NUDGE_MAX_WAIT_MS = 2000;
 // Kept as a function so a test can check the shape of the number (it must be finite, must grow
 // with the prompt, and must never exceed the cap) without driving a 40-minute timeout.
 function clusterHeaderDeadline(promptChars) {
+    if (!(RESPONSE_HEADER_TIMEOUT_MS > 0))
+        return 0;
     const n = Number.isFinite(promptChars) && promptChars > 0 ? promptChars : 0;
     return Math.min(CLUSTER_HEADER_MS_CAP, RESPONSE_HEADER_TIMEOUT_MS + Math.round(n / 4) * 10);
 }
@@ -3869,7 +3877,6 @@ const WORKER_FILE_MAX_BYTES = 1024 * 1024;
 const WORKER_LIST_MAX = 200;
 const WORKER_SEARCH_MAX_FILES = 1500;
 const WORKER_SEARCH_MAX_HITS = 40;
-const WORKER_REQUEST_TIMEOUT_MS = 180000;
 const WORKER_SKIP_DIRS = new Set(['node_modules', '.git', '.hg', '.svn', 'dist', 'out', 'build', 'coverage', '.next', '.venv', 'venv', '__pycache__', '.idea']);
 const WORKER_DENY_FILE_RE = /^(\.env(\..*)?|\.npmrc|\.pypirc|\.netrc|id_rsa.*|id_ed25519.*|.*\.(pem|key|pfx|p12|kdbx)|credentials|secrets?\..*)$/i;
 
@@ -4111,9 +4118,30 @@ function workerSystemPrompt(role) {
     return `${base} You are working on a software project that lives on another computer. You can look at it with three READ-ONLY tools: list_dir, read_file and search_text. Explore only what the task needs: start from the folders and files the task names, search for what you are missing, and stop as soon as you can answer. You cannot edit files, run commands or see the conversation that sent you. Do not guess at code you have not read. Finish with a direct, concise written answer in plain text (no tool markup), and name the files and line numbers your findings come from.`;
 }
 
+// Reads a reply as it streams, into the shape of a non-streaming choice. Streaming matters on slow
+// computers: fetch gives up on a response whose headers take 5 minutes, and a non-streaming
+// server only sends them once the whole answer is written.
+async function readChoice(res, attempt) {
+    if (!/event-stream/i.test(res.headers?.get('content-type') || '')) {
+        const data = await res.json();
+        return data && data.choices && data.choices[0];
+    }
+    const parts = [];
+    const end = {};
+    await readStream(res.body, { report: p => parts.push(p) }, null, undefined, attempt, end);
+    return {
+        finish_reason: end.finishReason,
+        message: {
+            content: parts.filter(p => p instanceof vscode.LanguageModelTextPart).map(p => p.value).join(''),
+            tool_calls: parts.filter(p => p instanceof vscode.LanguageModelToolCallPart)
+                .map(p => ({ id: p.callId, type: 'function', function: { name: p.name, arguments: JSON.stringify(p.input) } })),
+        },
+    };
+}
+
 // A subagent run: the model asks for tool calls, this function runs them and feeds the results
 // back, until the model answers in text or the round limit is hit (then it must answer without
-// tools). Requests are non-streaming: a half answer is useless to the lead that merges it.
+// tools). Only the whole answer is handed on: a half answer is useless to the lead that merges it.
 async function clusterWorkerRun(role, picked, prompt, maxTokens, settings, signal, roots) {
     const ep = picked.ep;
     const started = Date.now();
@@ -4127,7 +4155,7 @@ async function clusterWorkerRun(role, picked, prompt, maxTokens, settings, signa
         const body = {
             model: picked.modelId,
             messages,
-            stream: false,
+            stream: true,
             max_tokens: maxTokens,
             ...requestOptions(settings),
         };
@@ -4135,39 +4163,29 @@ async function clusterWorkerRun(role, picked, prompt, maxTokens, settings, signa
             body.tools = WORKER_TOOLS;
             body.tool_choice = 'auto';
         }
-        const ctl = new AbortController();
-        const onAbort = () => ctl.abort();
-        if (signal) {
-            if (signal.aborted)
-                ctl.abort();
-            else
-                signal.addEventListener('abort', onAbort, { once: true });
-        }
-        const timer = setTimeout(() => ctl.abort(), WORKER_REQUEST_TIMEOUT_MS);
-        let data;
+        const attempt = attemptSignal(signal);
+        let choice;
         try {
             const res = await fetch(`${ep.baseUrl}/chat/completions`, {
                 method: 'POST',
                 headers: headers(ep),
                 body: JSON.stringify(body),
                 redirect: 'error',
-                signal: ctl.signal,
+                signal: attempt.signal,
             });
+            attempt.markHeadersReceived();
             if (!res.ok) {
                 const text = await res.text().catch(() => '');
                 throw new Error(`${endpointLabel(ep.baseUrl)} returned HTTP ${res.status}: ${String(text).slice(0, 160)}`);
             }
-            data = await res.json();
+            choice = await readChoice(res, attempt);
         } catch (err) {
             if (signal && signal.aborted)
                 throw err;
-            throw new Error(ctl.signal.aborted ? `${endpointLabel(ep.baseUrl)} did not answer within ${WORKER_REQUEST_TIMEOUT_MS / 1000}s` : String(err && err.message || err));
+            throw new Error(attempt.timedOut ? `${endpointLabel(ep.baseUrl)} did not answer within strata.requestTimeoutSeconds` : String(err && err.message || err));
         } finally {
-            clearTimeout(timer);
-            if (signal)
-                signal.removeEventListener('abort', onAbort);
+            attempt.dispose();
         }
-        const choice = data && data.choices && data.choices[0];
         const msg = choice && choice.message;
         if (!msg)
             throw new Error(`${endpointLabel(ep.baseUrl)} answered without a message`);
@@ -4757,7 +4775,7 @@ function detectModelLimits(native, modelId, settings, props, listedWindow) {
     const nctx = propsWindow(props);
     const listed = Number.isFinite(listedWindow) && listedWindow > 0 ? Math.floor(listedWindow) : 0;
     // `detected` is the real measurement (0 when every source was silent), kept apart from the
-    // 32768 fallback in `context`: the auto-fill writes only a measured window, never the guess.
+    // 32768 fallback in `context`: the command never presents the guess as detected.
     const detected = detectedContext || listed || nctx;
     const context = settings.contextWindow > 0 ? settings.contextWindow : detected || 32768;
     const vision = model
@@ -4771,21 +4789,13 @@ function detectModelLimits(native, modelId, settings, props, listedWindow) {
     return { context: Math.floor(context), output: Math.floor(output), vision, detected: Math.floor(detected) };
 }
 
-// Auto-fill for strata.contextWindow: while the setting is left on auto (0), each detection writes
-// the number back into the setting, so the user can see the detected value in settings.json and
-// toggle to a manual number without probing the server themselves.
-//
-// The write happens once per detected value (remembered in globalState), so:
-//   - a manual value (anything > 0) is never touched or reverted;
-//   - setting the setting back to 0 hands control to the next detection;
-//   - changing the model (a new window) updates the setting again.
+// strata.contextWindow is the user's override and nothing else: 0 (the default) detects the window,
+// and the detected number is never written into it. Earlier versions did write it there and
+// remembered it under this key.
 const CTX_AUTOFILL_KEY = 'strata.contextWindow.autofill';
-// The promise of the in-flight (or last) auto-fill, kept so a refresh can await it (tests do).
-let contextWindowAutoFillPromise = null;
 
-// The setting as the extension must read it: a number the user typed, or 0 for auto. A value that
-// equals the one this extension last wrote itself is still "auto" - otherwise the written number
-// would look like a manual override and pin the old model's window after a model switch.
+// The setting as the extension must read it: a number the user typed, or 0 for auto. A number an
+// earlier version wrote itself is still "auto".
 function manualContextWindow(raw) {
     const value = Number(raw);
     if (!(value > 0))
@@ -4793,29 +4803,16 @@ function manualContextWindow(raw) {
     return stateStore && stateStore.get(CTX_AUTOFILL_KEY) === value ? 0 : value;
 }
 
-async function autoFillContextWindow(native, models, props) {
-    const current = manualContextWindow(await vscode.workspace.getConfiguration('strata').get('contextWindow', 0));
-    if (current > 0)
+// Takes such a written number out of the settings again, where it reads like a manual choice.
+async function clearAutoFilledContextWindow() {
+    const written = stateStore && stateStore.get(CTX_AUTOFILL_KEY);
+    if (!written)
         return;
-    // A model id is optional: null asks for the best window any source reports for the machine.
-    // `detected` stays 0 when every source was silent - the 32768 fallback is never written.
-    const { detected } = detectModelLimits(native || {}, null, { contextWindow: 0 }, props, listedModelWindow(models));
-    if (!(detected > 0))
-        return;
-    const previous = stateStore ? stateStore.get(CTX_AUTOFILL_KEY) : undefined;
-    if (previous === detected)
-        return;
-    try {
-        // Remembered before the write: the settings-changed event it triggers must already see the
-        // new value as auto-filled, not as a manual override.
-        if (stateStore)
-            await stateStore.update(CTX_AUTOFILL_KEY, detected);
-        await vscode.workspace.getConfiguration('strata').update('contextWindow', detected, vscode.ConfigurationTarget.Global);
-    } catch {
-        // A failed write must never break the model list; the setting simply stays on auto.
-        if (stateStore)
-            stateStore.update(CTX_AUTOFILL_KEY, previous);
-    }
+    const cfg = vscode.workspace.getConfiguration('strata');
+    // The number was written to the user settings, so a workspace value must not hide it.
+    if (Number(cfg.inspect?.('contextWindow')?.globalValue ?? cfg.get('contextWindow')) === written)
+        await cfg.update('contextWindow', undefined, vscode.ConfigurationTarget.Global);
+    await stateStore.update(CTX_AUTOFILL_KEY, undefined);
 }
 
 // The same probe chain the provider runs (Strata /api/native, then the /models list, then
@@ -4857,25 +4854,29 @@ async function promptManualContextWindow() {
     if (typed === undefined)
         return;
     const value = Math.floor(Number(typed));
-    await vscode.workspace.getConfiguration('strata').update('contextWindow', value, vscode.ConfigurationTarget.Global);
+    await vscode.workspace.getConfiguration('strata').update('contextWindow', value || undefined, vscode.ConfigurationTarget.Global);
     vscode.window.showInformationMessage(value > 0
         ? `Strata: context window set to ${value.toLocaleString()} tokens (manual).`
-        : 'Strata: context window back on auto-detect. The next model list writes the detected value in.');
+        : 'Strata: context window back on auto-detect.');
 }
 
-// A chat request waits for this long for the server's response HEADERS before the next computer
-// is tried. A dead computer whose TCP connect hangs for minutes must not block failover, exactly
-// like the /models and /tokenize probes. The timeout stops at the headers: once the stream is
-// open, a slow prefill (huge prompt, CPU box) is legitimate and never gets cut off. User
-// cancellation keeps working - the caller's signal is forwarded to the attempt as usual.
-let RESPONSE_HEADER_TIMEOUT_MS = 60000;
+// How long a chat request waits for the server's response HEADERS before the next computer is
+// tried. 0 (the default) never gives up: on a slow computer an answer can take hours, and giving
+// up only queues the same work again. strata.requestTimeoutSeconds sets a limit. A computer that
+// cannot be connected to at all still fails straight away.
+let RESPONSE_HEADER_TIMEOUT_MS = 0;
 
 // Wrap one fetch so the user's signal still aborts it, plus an extra deadline the attempt sets
 // itself. `timedOut` tells the caller whether the deadline (not the user) ended the attempt.
-let STREAM_IDLE_TIMEOUT_MS = 120000;
+let STREAM_IDLE_TIMEOUT_MS = 0;
+
+function applyRequestTimeout() {
+    const seconds = Number(vscode.workspace.getConfiguration('strata').get('requestTimeoutSeconds'));
+    RESPONSE_HEADER_TIMEOUT_MS = STREAM_IDLE_TIMEOUT_MS = seconds > 0 ? Math.min(seconds * 1000, 2147483647) : 0;
+}
 
 // The header deadline ends when markHeadersReceived() runs; from then on a separate stream-idle
-// deadline watches the gaps between chunks, so a body that stalls forever cannot hang the turn.
+// deadline watches the gaps between chunks. Either is skipped when its limit is 0.
 // The caller's cancellation is NEVER detached - it aborts the fetch and, through it, the body
 // reader, so a user cancel during streaming still reaches failover.
 function attemptSignal(signal, headerMs) {
@@ -4888,8 +4889,10 @@ function attemptSignal(signal, headerMs) {
     let abortedBy = '';
     let idleTimer = null;
     const deadline = Number.isFinite(headerMs) && headerMs > 0 ? headerMs : RESPONSE_HEADER_TIMEOUT_MS;
-    const timer = setTimeout(() => { timedOut = true; if (!abortedBy) abortedBy = 'header'; controller.abort(); }, deadline);
-    timer.unref?.();
+    const timer = deadline > 0
+        ? setTimeout(() => { timedOut = true; if (!abortedBy) abortedBy = 'header'; controller.abort(); }, deadline)
+        : null;
+    timer?.unref?.();
     const forward = () => { if (!abortedBy) abortedBy = 'user'; controller.abort(); };
     const linked = signal && typeof signal.addEventListener === 'function';
     if (signal && signal.aborted) {
@@ -4902,6 +4905,8 @@ function attemptSignal(signal, headerMs) {
     const armIdle = () => {
         if (idleTimer)
             clearTimeout(idleTimer);
+        if (!(STREAM_IDLE_TIMEOUT_MS > 0))
+            return;
         idleTimer = setTimeout(() => { timedOut = true; if (!abortedBy) abortedBy = 'stall'; controller.abort(); }, STREAM_IDLE_TIMEOUT_MS);
         idleTimer.unref?.();
     };
@@ -5429,7 +5434,9 @@ async function broadcastChat(model, messages, options, progress, settings, contr
                 };
                 mergeBody.stop = mergeToolMarkupStops(mergeBody.stop);
                 progress.report(new vscode.LanguageModelTextPart(`\n\n--- Combined answer (${lead.label}) ---\n`));
-                await requestChatCompletion([lead.ep], mergeBody, progress, controller.signal, toolMarkupGuard(), null,
+                // The merge prompt also holds every answer, so its token count is not the chat's.
+                const mergeProgress = { report: part => { if (!(part instanceof vscode.LanguageModelDataPart)) progress.report(part); } };
+                await requestChatCompletion([lead.ep], mergeBody, mergeProgress, controller.signal, toolMarkupGuard(), null,
                     '(The combining model answered only with tool-call markup, which Strata stripped.)');
             } catch (err) {
                 if (controller.signal.aborted)
@@ -5610,12 +5617,6 @@ class StrataChatProvider {
             }
             const host = endpointHostKey(ep.baseUrl);
             const label = nameOf.get(ep.baseUrl) || host;
-            // strata.contextWindow on auto: write the detected window of THIS computer back into
-            // the setting once per value, so the user can see it and toggle to a manual number.
-            // Fire-and-forget for the chat host, but the promise is kept so a refresh can await it.
-            if (i === 0 && !settings.contextWindow) {
-                contextWindowAutoFillPromise = autoFillContextWindow(r.value.native, r.value.models, r.value.props).catch(() => {});
-            }
             for (const m of r.value.models) {
                 const limits = detectModelLimits(r.value.native || {}, m.id, settingsFor(ep), r.value.props, modelWindow(r.value.models, m.id));
                 // With several servers the same model name can exist twice: "host::model" keeps the ids
@@ -5857,6 +5858,7 @@ class StrataChatProvider {
                         ...toOpenAIMessages(messages, { stripToolTraces: true }),
                     ],
                     stream: true,
+                    stream_options: { include_usage: true },
                     max_tokens: Math.floor(maxTokens),
                     ...requestOptions(settings, options.modelConfiguration || options.configuration),
                 };
@@ -5888,6 +5890,7 @@ class StrataChatProvider {
                 model: lead ? lead.modelId : splitModelId(model.id).modelId,
                 messages: openAI,
                 stream: true,
+                stream_options: { include_usage: true },
                 max_tokens: Math.floor(maxTokens),
                 ...requestOptions(settings, options.modelConfiguration || options.configuration),
             };
@@ -5983,12 +5986,23 @@ class StrataChatProvider {
         // Images really cost context (roughly 800 tokens for a mid-size image in most vision
         // models); counting them as 0 makes the picker under-report a turn that fits.
         let total = 0;
+        const textTokens = p => {
+            const s = textOf(p) ?? (typeof p === 'string' ? p : dataPartText(p));
+            return s ? estimateTextTokens(s) : 0;
+        };
         for (const p of parts) {
-            const s = textOf(p) ?? (typeof p === 'string' ? p : '');
-            if (s)
-                total += estimateTextTokens(s);
-            else if (p && (p.type === 'image' || (typeof p.mimeType === 'string' && /^image\//i.test(p.mimeType))))
+            // Tool calls and results are most of an agent chat: counting them as 0 keeps the host
+            // from compacting in time.
+            if (p instanceof vscode.LanguageModelToolCallPart) {
+                total += estimateTextTokens(`${p.name} ${JSON.stringify(p.input ?? {})}`);
+            } else if (p instanceof vscode.LanguageModelToolResultPart) {
+                for (const c of p.content || [])
+                    total += textTokens(c);
+            } else if (p && (p.type === 'image' || (typeof p.mimeType === 'string' && /^image\//i.test(p.mimeType)))) {
                 total += IMAGE_TOKENS_ESTIMATE;
+            } else {
+                total += textTokens(p);
+            }
         }
         return Math.ceil(total);
     }
@@ -6145,6 +6159,8 @@ async function readStream(body, progress, textGuard, killedNotice, attempt, out,
     // end its answer, which decides whether a leftover marker-prefix at the very end of the reply
     // is a truncated marker (hide it) or the model's last real words (show them).
     let finishReason = '';
+    // The server's token counts for this request (see reportUsage).
+    let usage = null;
     // Separate marker guard for the reasoning stream (see handleLine).
     const reasoningGuard = textGuard ? toolMarkupGuard() : null;
 
@@ -6234,6 +6250,9 @@ async function readStream(body, progress, textGuard, killedNotice, attempt, out,
             const message = typeof e === 'string' ? e : (e.message || JSON.stringify(e).slice(0, 300));
             throw Object.assign(new Error(`Strata reported an error while streaming: ${message}`), { fatal: true });
         }
+        // Read before the choice check: with include_usage the counts arrive with "choices": [].
+        if (chunk && chunk.usage)
+            usage = chunk.usage;
         const choice = chunk.choices && chunk.choices[0];
         if (!choice)
             return false;
@@ -6350,6 +6369,16 @@ async function readStream(body, progress, textGuard, killedNotice, attempt, out,
             out.finishReason = finishReason;
     };
 
+    // VS Code only knows how full the context is from a "usage" data part (OpenAI's shape).
+    // Without it the context meter stays at 0% and the chat is never compacted.
+    const reportUsage = () => {
+        if (!usage || !Number.isFinite(usage.prompt_tokens) || !Number.isFinite(usage.completion_tokens))
+            return;
+        const total = Number.isFinite(usage.total_tokens) ? usage.total_tokens : usage.prompt_tokens + usage.completion_tokens;
+        progress.report(new vscode.LanguageModelDataPart(
+            new TextEncoder().encode(JSON.stringify({ ...usage, total_tokens: total })), 'usage'));
+    };
+
     if (!body || typeof body.getReader !== 'function') {
         // Environments without a streaming body: parse the complete response at once.
         for (const line of (await new Response(body).text()).split('\n')) {
@@ -6358,6 +6387,7 @@ async function readStream(body, progress, textGuard, killedNotice, attempt, out,
         }
         flushTools();
         flushReasoning();
+        reportUsage();
         return;
     }
 
@@ -6394,6 +6424,7 @@ async function readStream(body, progress, textGuard, killedNotice, attempt, out,
         handleLine(buffer.trim());
     flushTools();
     flushReasoning();
+    reportUsage();
 }
 
 // Returns a tick that calls onChange whenever the loaded-model signature changes
@@ -6468,10 +6499,13 @@ async function activate(context) {
     // idle-but-resumable chat alive.
 
     const provider = new StrataChatProvider();
+    applyRequestTimeout();
+    clearAutoFilledContextWindow().catch(err => console.warn(`Strata: cannot reset strata.contextWindow to auto: ${err.message}`));
     context.subscriptions.push(vscode.lm.registerLanguageModelChatProvider(VENDOR, provider));
     context.subscriptions.push(
         vscode.workspace.onDidChangeConfiguration(e => {
             if (e.affectsConfiguration('strata')) {
+                applyRequestTimeout();
                 // A settings change is exactly when a computer parked for a bad endpoint (a fixed
                 // key, a corrected URL) deserves another chance, so the breaker starts clean.
                 clearClusterBreakers();
@@ -6588,9 +6622,9 @@ async function activate(context) {
         await promptBlockedEndpoints(settings, refresh, true);
     }));
 
-    // Shows the context window Strata detects for THIS computer and lets the user toggle between
-    // the automatic value (written back into strata.contextWindow) and a manual number. Probing is
-    // the same chain the provider uses: /api/native, then the /models list, then llama-server /props.
+    // Shows the context window Strata detects for THIS computer and lets the user switch between
+    // auto-detect and a manual number. Probing is the same chain the provider uses: /api/native,
+    // then the /models list, then llama-server /props.
     context.subscriptions.push(vscode.commands.registerCommand('strata.showDetectedContextWindow', async () => {
         const settings = getSettings();
         const endpoints = resolveEndpoints(settings);
@@ -6614,12 +6648,12 @@ async function activate(context) {
             ? `strata.contextWindow is set to ${fmt(setting)} (manual). Strata detects ${fmt(probe.detected)} right now.`
             : `Strata detects ${fmt(probe.detected)} tokens for ${ep.baseUrl}.`;
         const options = setting > 0
-            ? [`Set strata.contextWindow to ${fmt(probe.detected)} (auto-detect)`, 'Set a manual value…']
+            ? [`Use auto-detect (${fmt(probe.detected)})`, 'Set a manual value…']
             : [`Keep auto-detect (${fmt(probe.detected)})`, 'Set a manual value…'];
         const pick = await vscode.window.showInformationMessage(source, { modal: true, detail: `Endpoint: ${ep.baseUrl}\nModels loaded: ${probe.models.length}` }, ...options);
-        if (pick && pick.startsWith('Set strata.contextWindow')) {
-            await vscode.workspace.getConfiguration('strata').update('contextWindow', probe.detected, vscode.ConfigurationTarget.Global);
-            vscode.window.showInformationMessage(`Strata: context window set to ${fmt(probe.detected)} tokens (the detected value).`);
+        if (pick && pick.startsWith('Use auto-detect')) {
+            await vscode.workspace.getConfiguration('strata').update('contextWindow', undefined, vscode.ConfigurationTarget.Global);
+            vscode.window.showInformationMessage('Strata: context window back on auto-detect.');
         } else if (pick && pick.startsWith('Set a manual value')) {
             await promptManualContextWindow();
         }
@@ -6666,7 +6700,7 @@ async function activate(context) {
                 ),
             };
             return {
-                invocationMessage: `Asking "${role.label}" on ${where}`,
+                invocationMessage: `Strata: asking "${role.label}" on ${where}`,
                 modelDescription: `Sends one self-contained task to the "${role.label}" role (${where}) and returns its answer.`,
                 confirmationMessages: gate,
             };
@@ -6775,7 +6809,7 @@ async function activate(context) {
                 message: new vscode.MarkdownString(detail),
             };
             return {
-                invocationMessage: detail,
+                invocationMessage: `Strata: ${detail}`,
                 modelDescription: detail,
                 confirmationMessages: gate,
             };
@@ -7190,6 +7224,65 @@ async function activate(context) {
         },
     }));
 
+    context.subscriptions.push(vscode.lm.registerTool(wt.TOOL_EDIT_FILE, {
+        prepareInvocation: (options) => {
+            const input = options && options.input || {};
+            const edits = Array.isArray(input.edits) ? input.edits : [];
+            const sanitize = (s) => String(s).replace(/[\u0000-\u001f\u007f`]/g, ' ').slice(0, 120);
+            const preview = edits.slice(0, 5).map(e => `- \`${sanitize(e && e.oldText)}\` → \`${sanitize(e && e.newText)}\``).join('\n');
+            return {
+                invocationMessage: `Strata: editing ${(input.path || 'a file')}`,
+                modelDescription: 'Replaces exact text in a workspace file.',
+                confirmationMessages: wtEnabled() ? {
+                    title: 'Edit a file in this workspace?',
+                    message: new vscode.MarkdownString(
+                        `**${sanitize(input.path || '?')}**: ${edits.length} replacement${edits.length === 1 ? '' : 's'}.\n\n${preview}`
+                    ),
+                } : undefined,
+            };
+        },
+        invoke: async (options) => {
+            if (!wtEnabled())
+                return toolText('Error: file editing is off. Enable "strata.workspaceTools" in settings to let the model edit files (it will ask before each edit).');
+            const roots = wtRoots();
+            if (!roots.length)
+                return toolText('Error: no workspace folder is open.');
+            const r = wt.editFile(roots, options.input || {});
+            if (r.error)
+                return toolText(`Error: ${r.error}.`);
+            return toolText(`Edited ${r.real}: ${r.count} replacement(s).`);
+        },
+    }));
+
+    context.subscriptions.push(vscode.lm.registerTool(wt.TOOL_SEARCH_PROJECT, {
+        prepareInvocation: (options) => ({
+            invocationMessage: `Strata: searching the project for ${String((options && options.input && options.input.query) || '').slice(0, 60)}`,
+            modelDescription: 'Returns the parts of the workspace most relevant to a query, ranked.',
+        }),
+        invoke: async (options) => {
+            const roots = wtRoots();
+            if (!roots.length)
+                return toolText('Error: no workspace folder is open.');
+            return toolText(wtMasked(wt.searchProject(roots, options.input || {})));
+        },
+    }));
+
+    // Web search needs a yes every time: the query leaves this machine, and the model wrote it.
+    context.subscriptions.push(vscode.lm.registerTool(wt.TOOL_WEB_SEARCH, {
+        prepareInvocation: (options) => {
+            const query = String((options && options.input && options.input.query) || '').replace(/[\u0000-\u001f\u007f`]/g, ' ').slice(0, 400);
+            return {
+                invocationMessage: `Strata: searching the web for ${query.slice(0, 60)}`,
+                modelDescription: 'Searches the web with DuckDuckGo.',
+                confirmationMessages: {
+                    title: 'Search the web?',
+                    message: new vscode.MarkdownString(`This query is sent to DuckDuckGo:\n\n\`${query}\``),
+                },
+            };
+        },
+        invoke: async (options) => toolText(await wt.webSearch(options.input || {})),
+    }));
+
     context.subscriptions.push(vscode.lm.registerTool(wt.TOOL_GENERATE_IMAGE, {
         prepareInvocation: (options) => ({
             invocationMessage: `Strata: generating an image (${String((options && options.input && options.input.prompt) || '').slice(0, 60)})`,
@@ -7301,7 +7394,7 @@ async function activate(context) {
                 : `Generated ${img.data.length} bytes (${img.mimeType}).`;
             // Both a text part (the model reads this) and the data part (a multimodal model
             // that CAN take images still gets the bytes; text-only models ignore it safely).
-            return { content: [new vscode.LanguageModelTextPart(note), new vscode.LanguageModelDataPart(img.mimeType || 'image/png', img.data)] };
+            return { content: [new vscode.LanguageModelTextPart(note), new vscode.LanguageModelDataPart(img.data, img.mimeType || 'image/png')] };
         },
     }));
 
@@ -7314,7 +7407,7 @@ async function activate(context) {
             const endpoints = resolveEndpoints(getSettings());
             const parts = await Promise.all(endpoints.map(async ep => {
                 try {
-                    return `${endpointLabel(ep.baseUrl)}=${(await fetchLoadedModels(ep)).map(m => m.id).sort().join(',')}`;
+                    return `${endpointLabel(ep.baseUrl)}=${modelSignature(await fetchLoadedModels(ep))}`;
                 } catch {
                     return `${endpointLabel(ep.baseUrl)}=off`;
                 }
@@ -7374,8 +7467,8 @@ module.exports = {
     localOutputBudget,
     detectModelLimits,
     __detectContextWindow: detectContextWindow,
-    __autoFillContextWindow: autoFillContextWindow,
-    __contextWindowAutoFillPromise: () => contextWindowAutoFillPromise,
+    __clearAutoFilledContextWindow: clearAutoFilledContextWindow,
+    __modelSignature: modelSignature,
     __listedModelWindow: listedModelWindow,
     __endpointAllowed: endpointAllowed,
     __getSettings: getSettings,
@@ -7500,10 +7593,10 @@ module.exports = {
     __pickRoleModel: pickRoleModel,
     __roleModelResolver: roleModelResolver,
     __setResponseHeaderTimeout(ms) {
-        RESPONSE_HEADER_TIMEOUT_MS = Number.isFinite(ms) && ms > 0 ? Math.floor(ms) : 60000;
+        RESPONSE_HEADER_TIMEOUT_MS = Number.isFinite(ms) && ms > 0 ? Math.floor(ms) : 0;
     },
     __setStreamIdleTimeout(ms) {
-        STREAM_IDLE_TIMEOUT_MS = Number.isFinite(ms) && ms > 0 ? Math.floor(ms) : 120000;
+        STREAM_IDLE_TIMEOUT_MS = Number.isFinite(ms) && ms > 0 ? Math.floor(ms) : 0;
     },
     __fetchLoadedModels: fetchLoadedModels,
     __composeBroadcast: composeBroadcast,

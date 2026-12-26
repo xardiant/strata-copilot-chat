@@ -43,7 +43,7 @@ The extension declares both `ui` and `workspace` extension kinds and has no nati
 - Tool calling
 - Image input support
 - Automatic model discovery
-- Automatic context window detection — while `strata.contextWindow` is on `0` (auto) the detected value is written back into the setting, and **Strata: Show Detected Context Window** shows it on demand and lets you switch to a manual number (`0` restores auto)
+- Automatic context window detection — while `strata.contextWindow` is on `0` (auto) the window follows the loaded model, and **Strata: Show Detected Context Window** shows it and lets you switch to a manual number (`0` restores auto)
 - Automatic output token budgeting
 - Automatic reconnect: models reappear when Strata restarts or a model finishes loading
 - Manual model refresh with **Strata: Refresh Models**
@@ -51,7 +51,7 @@ The extension declares both `ui` and `workspace` extension kinds and has no nati
 - **Split the work across computers (Shared Workspace Cluster):** with `strata.clusterRoles` each machine gets a job (PC1 main reasoning, PC2 research, PC3 code review, PC4 writing). The chat model hands a task to another computer with the **Strata: delegate to cluster role** tool, runs several independent tasks at once with **Strata: run several cluster tasks at once**, or you pin a chat to one role with its ``Cluster: <role>`` model. See **Shared Workspace Cluster**.
 - **Use all your computers on one job (`Cluster: All`):** pick the **Cluster: All** model and every computer with a loaded model works for you, with no roles to set up. In **Agent** mode one computer leads, keeps every editor tool (read, edit, terminal) and hands independent parts of the job to PC1, PC2 … at the same time. In **Ask** mode (no tools) every computer answers the same question and then one of them combines the answers into a single reply, so they work together. Pick a single computer's model instead and only that computer is used. It appears once two or more computers are reachable. See **Shared Workspace Cluster**.
 - **Name your computers:** `strata.endpointLabels` gives each address a friendly name (e.g. `PC1`, `PC2`) that shows up in the model picker, **Strata: Show Connected Servers**, delegation confirmations and `Cluster: All` answers. Display only — model ids keep the address, so renaming never strands a chat.
-- **Work on the open project directly (workspace tools):** Strata chat models get a full local-model tool set: **read file**, **list directory**, **search files**, **codebase index**, **diagnostics**, **read-only git**, **last terminal command**, **generate commit message** — plus, with `strata.workspaceTools` on and your confirmation on every call: **write file**, **propose edit** (a reviewable diff you apply yourself), **run in terminal**, **git commit**, and **generate image** (via a Flux/SDXL model loaded in Strata, or `strata.imageModel`). Paths stay inside the workspace (lexical containment, symlink escapes refused, Windows stream/device guards), `node_modules`/`.git`/secret files are refused, secret-shaped content is never written or run, the child environment is scrubbed, and settings/tasks/package.json are never touched by a tool.
+- **Work on the open project directly (workspace tools):** Strata chat models get a full local-model tool set: **read file**, **list directory**, **search files**, **search project** (ranked), **codebase index**, **diagnostics**, **read-only git**, **last terminal command**, **generate commit message**, **web search** (DuckDuckGo, confirmed per query) — plus, with `strata.workspaceTools` on and your confirmation on every call: **edit file**, **write file**, **propose edit** (a reviewable diff you apply yourself), **run in terminal**, **git commit**, and **generate image** (via a Flux/SDXL model loaded in Strata, or `strata.imageModel`). Paths stay inside the workspace (lexical containment, symlink escapes refused, Windows stream/device guards), `node_modules`/`.git`/secret files are refused, secret-shaped content is never written or run, the child environment is scrubbed, and settings/tasks/package.json are never touched by a tool.
 
 ## Multiple computers (LAN)
 
@@ -201,8 +201,7 @@ Notes:
 - Delegation answers are buffered (not streamed) because a half answer is useless to the merging model.
 - The tools Strata adds itself count towards VS Code's 128-tool limit (see **Troubleshooting**). If the conversation is already at the limit, Strata adds nothing at all - no cluster tools, no guidance line - because telling the model about tools it cannot call only causes failed calls. Trim tools with **Configure Tools** to get the cluster back.
 - **Strata: Reset Cluster Health** clears the record of computers that recently failed, so every computer is tried again at once.
-- **Hosted subagents are blocked (`strata.blockHostedAgents`, default on).** VS Code's subagent tools (`runSubagent`, `search_subagent`, `task`) start an agent on a hosted GitHub Copilot model, which uses your Copilot quota and sends code to GitHub's cloud. Strata does not offer them to your self-hosted models, so `Cluster: All` stays on your computers. Browser, terminal and MCP tools are still offered; trim those with **Configure Tools**.
-- **Unknown role names:** `strata.clusterAdHoc` decides what happens when the model asks for a role you never configured: `preset` (default) also runs the built-in personas, `any` runs any unknown name as a generic specialist, `off` allows only configured roles and their aliases. Unconfigured roles run on the pooled computers (`strata.endpointUrls` / `strata.endpoints`).
+- **Hosted subagents are blocked (`strata.blockHostedAgents`, default on).** VS Code's subagent tools (`runSubagent`, `search_subagent`, `task`) start an agent on a hosted GitHub Copilot model, which uses your Copilot quota and sends code to GitHub's cloud. Strata does not offer them to your self-hosted models, so `Cluster: All` stays on your computers. Browser, terminal and MCP tools are still offered; trim those with **Configure Tools**.- **Unknown role names:** `strata.clusterAdHoc` decides what happens when the model asks for a role you never configured: `preset` (default) also runs the built-in personas, `any` runs any unknown name as a generic specialist, `off` allows only configured roles and their aliases. Unconfigured roles run on the pooled computers (`strata.endpointUrls` / `strata.endpoints`).
 
 ## Bundled Agent Skills
 
@@ -246,7 +245,8 @@ Machine-scoped settings (marked below) never travel through Settings Sync, becau
 | `strata.legacyModelIds` (machine) | `auto` |
 | `strata.legacyModelIdDays` (machine) | `45` |
 | `strata.maxOutputTokens` | `0` (auto) |
-| `strata.contextWindow` | `0` (auto, written back) |
+| `strata.contextWindow` | `0` (auto) |
+| `strata.requestTimeoutSeconds` | `0` (never) |
 | `strata.reasoningEffort` | `default` |
 | `strata.reasoningBudgetTokens` | `0` |
 | `strata.fitMaxTokens` | `false` |
@@ -278,13 +278,25 @@ VS Code caps every bring-your-own-key request at 128 tools. The cap is hard-code
 
 ```json
 "chat.agentHost.copilot.modelCapabilityOverrides": {
-    "127.0.0.1:47831::iq3_s": {
-        "excludedTools": ["mcp:github-mcp-server", "image_generation"]
+    "strata/cluster::all": {
+        "excludedTools": ["custom:installDotNetSdk", "custom:listDotNetVersions", "mcp:pylance-mcp-server-pylanceLSP", "image_generation"]
     }
 }
 ```
 
-Use the exact model id from the model picker as the key, or `"*"` to apply it to every model. `availableTools` works the same way as an allow-list; `excludedTools` takes precedence. Pattern prefixes are `builtin:` (Copilot runtime tools), `mcp:` (MCP servers) and `custom:` (everything VS Code registers, including its own terminal tools, so avoid a bare `*` in `excludedTools`).
+The key is `strata/` followed by the model id (`strata/cluster::all`, `strata/nemochonk-ultra`); `"*"` applies to every model, including the hosted ones. `availableTools` works the same way as an allow-list; `excludedTools` takes precedence. Pattern prefixes are `builtin:` (Copilot runtime tools), `mcp:` (one MCP tool, as `server-tool`) and `custom:` (tools VS Code registers, by their reference name). There is no partial wildcard, so `custom:m365*` does not work: list each tool, and avoid a bare `custom:*`. The setting applies to chats started after the change.
+
+Strata's own tools count too: the extension contributes 18 (two cluster tools and sixteen workspace tools). The five that need `strata.workspaceTools` (edit file, write file, propose edit, run in terminal, git commit) are only offered while that setting is on, so with the default (off) they take no slot. If you still run over, the usual culprits are MCP servers: each one brings many tools, so turn off the ones this chat doesn't need first. The Strata workspace tools overlap with Copilot's own read, search and terminal tools, so you can also switch off the Strata ones you don't use in **Configure Tools**.
+
+**"Native model HTTP stream timed out"**
+
+This comes from VS Code's agent, not from Strata or this extension: it gives up after 10 minutes without a byte, then retries, which queues the same work again in Strata. A long prompt on a slow computer easily needs longer. Raise the limit with the user environment variable `COPILOT_NATIVE_HTTP_TIMEOUT_MS`, then **quit VS Code completely** and start it again. On Windows (PowerShell), for about 24 days:
+
+```powershell
+[Environment]::SetEnvironmentVariable('COPILOT_NATIVE_HTTP_TIMEOUT_MS', '2147483647', 'User')
+```
+
+The variable applies to every model in VS Code's agent. Lowering `strata.contextWindow` also helps: chats are then compacted earlier, so there is less prompt to read.
 
 **A cluster role answers with `<tool_call>` / `<function=...>` text instead of an answer.**
 

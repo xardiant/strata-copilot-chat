@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.6.4
+
+### Added
+- Three workspace tools, so Strata covers what the M365 Copilot tool set offers: **Strata: web
+  search** (DuckDuckGo, confirmed per query), **Strata: search project** (ranked search, runs
+  locally) and **Strata: edit file** (exact text replacements, behind `strata.workspaceTools`).
+
+### Fixed
+- **Strata no longer gives up on slow answers.** The extension cut a request off after 60 s without
+  response headers, 120 s of silence, or 180 s for a cluster worker. It now sets no limit unless
+  you set `strata.requestTimeoutSeconds`, and cluster workers stream, so long answers arrive.
+  VS Code's own 10-minute limit ("Native model HTTP stream timed out") is separate; see
+  Troubleshooting.
+- **Auto-detected context windows stay automatic.** The detected number is no longer written into
+  `strata.contextWindow`, where it looked like a manual value; a number written earlier is removed.
+  `0` means auto, anything else is yours. Reloading the same model with another window now
+  refreshes the model list, and the command's auto-detect button no longer pins the number.
+- The cluster tools' progress lines start with "Strata:", like the workspace tools'.
+- The Troubleshooting example for the 128-tool warning used a model key and tool patterns that
+  VS Code does not match.
+- **Long chats are compacted again instead of hitting the context window**
+  ([#4](https://github.com/xardiant/strata-copilot-chat/issues/4)). The server's token counts were
+  never passed on to VS Code, so the context meter stayed at 0% and auto-compaction never started.
+  Chat requests now ask for usage (`stream_options.include_usage`) and report it back.
+- Token counting now includes tool calls and tool results, which are most of an agent chat and
+  counted as nothing before.
+- The `generate image` tool now returns a valid image data part (its arguments were swapped).
+
+A chat that is already too full to compact cannot be rescued by this: start a new chat, or load the
+model with a larger context and continue.
+
+### Changed
+- **Five fewer tools toward VS Code's 128-tool cap by default.** `edit file`, `write file`, `propose edit`,
+  `run in terminal` and `git commit` refuse to run unless `strata.workspaceTools` is on (default
+  off), yet they were still listed and counted, which pushed some chats over the "The model only
+  supports 128 tools, N tools were not provided" limit. They now carry a
+  `when: config.strata.workspaceTools` condition, so they are only offered while the setting is on.
+  The Troubleshooting entry explains how the 18 Strata tools count and how to trim the rest.
+
 ## 0.6.3
 
 ### Fixed

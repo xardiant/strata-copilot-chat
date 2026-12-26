@@ -30,9 +30,10 @@ Symptom of a missing remote install: chat keeps a selected model like `strata/..
 ## What you get
 
 - Text chat, tool calling and image input
-- Automatic model discovery, context window detection and output token budgeting — on auto (`strata.contextWindow: 0`) the detected window is written back into the setting, and **Strata: Show Detected Context Window** shows it and switches to a manual number
+- Automatic model discovery, context window detection and output token budgeting — on auto (`strata.contextWindow: 0`) the window follows the loaded model, and **Strata: Show Detected Context Window** shows it and switches to a manual number
 - **Several computers:** use the models of every Strata computer on your network from one chat
 - **Cluster (Beta):** let your computers work on one job together
+- **Workspace tools:** read, search, git, diagnostics and web search (asks first). Writing, editing and running commands stay off until you turn on `strata.workspaceTools`
 
 ## More than one computer
 
@@ -66,6 +67,8 @@ Roles (`strata.clusterRoles`), subagent file access (`strata.clusterWorkerTools`
 | `strata.failover` | `true` |
 | `strata.clusterAuto` | `auto` (`suggest` asks before each delegation) |
 | `strata.blockHostedAgents` | `true` (hosted GitHub subagents are never offered to Strata models) |
+| `strata.requestTimeoutSeconds` | `0` (never gives up on a slow computer) |
+| `strata.workspaceTools` | `false` (lets the model write files and run commands, asking each time) |
 | `strata.reasoningEffort` | `default` |
 
 All settings, API keys, the 128-tool warning and other troubleshooting: [full documentation](https://github.com/xardiant/strata-copilot-chat/blob/main/README_Full.md).

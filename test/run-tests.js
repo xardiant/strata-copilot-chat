@@ -10,7 +10,7 @@ const path = require('path');
 class TextPart { constructor(value) { this.value = value; } }
 class ToolCallPart { constructor(callId, name, input) { this.callId = callId; this.name = name; this.input = input; } }
 class ToolResultPart { constructor(callId, content) { this.callId = callId; this.content = content; } }
-class DataPart { constructor(mimeType, data) { this.mimeType = mimeType; this.data = data; } }
+class DataPart { constructor(data, mimeType) { this.data = data; this.mimeType = mimeType; } }
 class ToolResult { constructor(content) { this.content = content; } }
 
 // Settings the activate() path reads, when a test wants real configuration values.
@@ -207,8 +207,8 @@ function makeStateStore() {
 
     await test('image parts convert to OpenAI image_url parts in order', () => {
         const msgs = [
-            { role: 1, content: [new TextPart('what is this?'), new DataPart('image/png', new Uint8Array([1, 2, 3, 4]))] },
-            { role: 2, content: [new TextPart('It is a test image.'), new DataPart('image/jpeg', new Uint8Array([5, 6, 7]))] },
+            { role: 1, content: [new TextPart('what is this?'),             new DataPart(new Uint8Array([1, 2, 3, 4]), 'image/png')] },
+                        { role: 2, content: [new TextPart('It is a test image.'), new DataPart(new Uint8Array([5, 6, 7]), 'image/jpeg')] },
         ];
         const out = ext.toOpenAIMessages(msgs);
         // Text next to an image must be a {type:'text'} part - a bare string makes strict
@@ -224,11 +224,11 @@ function makeStateStore() {
     });
 
     await test('text data parts become text and image-only messages are kept', () => {
-        const out = ext.toOpenAIMessages([{ role: 1, content: [new DataPart('text/plain', new Uint8Array([65, 66]))] }]);
+        const out = ext.toOpenAIMessages([{ role: 1, content: [new DataPart(new Uint8Array([65, 66]), 'text/plain')] }]);
         assert.deepStrictEqual(out, [{ role: 'user', content: 'AB' }]);
-        const out2 = ext.toOpenAIMessages([{ role: 1, content: [new DataPart('image/png', new Uint8Array([1, 2, 3]))] }]);
+        const out2 = ext.toOpenAIMessages([{ role: 1, content: [new DataPart(new Uint8Array([1, 2, 3]), 'image/png')] }]);
         assert.deepStrictEqual(out2, [{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'data:image/png;base64,AQID' } }] }]);
-        const out3 = ext.toOpenAIMessages([{ role: 1, content: [new DataPart('application/octet-stream', new Uint8Array([1, 2]))] }]);
+        const out3 = ext.toOpenAIMessages([{ role: 1, content: [new DataPart(new Uint8Array([1, 2]), 'application/octet-stream')] }]);
         assert.deepStrictEqual(out3, []);
     });
 
@@ -1255,30 +1255,32 @@ function makeStateStore() {
         }
     });
 
-    await test('auto mode writes the detected context window back into the setting, once per value', async () => {
+    await test('auto mode follows the loaded model and never writes the setting', async () => {
         const originalFetch = globalThis.fetch;
         const originalGetConfiguration = fakeVscode.workspace.getConfiguration;
-        const store = makeStateStore();
-        ext.__setStateStore(store);
+        ext.__setStateStore(makeStateStore());
         const writes = [];
+        let window = 1048576;
+        cfgValues = {};
         fakeVscode.workspace.getConfiguration = () => ({ get: (key, def) => cfgValues[key] === undefined ? def : cfgValues[key], update: (key, value) => { writes.push(value); return Promise.resolve(); } });
         globalThis.fetch = async url => {
             const u = String(url);
             if (u.endsWith('/models'))
-                return { ok: true, json: async () => ({ data: [{ id: 'qwen-a', status: 'loaded', context_length: 200000 }] }) };
+                return { ok: true, json: async () => ({ data: [{ id: 'qwen-a', status: 'loaded', context_length: window }] }) };
             return { ok: false, status: 404, json: async () => ({}) };
         };
-        try {
-            cfgValues = {};
+        const list = async () => {
             const rows = await new ext.StrataChatProvider().provideLanguageModelChatInformation({ silent: true }, { isCancellationRequested: false });
-            assert.strictEqual(rows.find(m => m.id === 'qwen-a').maxContextWindowTokens, 200000);
-            await ext.__contextWindowAutoFillPromise();
-            assert.deepStrictEqual(writes, [200000], 'the detected window is written into strata.contextWindow once');
-            assert.strictEqual(store.map['strata.contextWindow.autofill'], 200000, 'the written value is remembered');
-            writes.length = 0;
-            await new ext.StrataChatProvider().provideLanguageModelChatInformation({ silent: true }, { isCancellationRequested: false });
-            await ext.__contextWindowAutoFillPromise();
-            assert.deepStrictEqual(writes, [], 'the same detected value is never written twice');
+            return rows.find(m => m.id === 'qwen-a').maxContextWindowTokens;
+        };
+        try {
+            assert.strictEqual(await list(), 1048576);
+            window = 524288;
+            ext.__resetPickerProbeCache();
+            assert.strictEqual(await list(), 524288);
+            assert.deepStrictEqual(writes, []);
+            assert.notStrictEqual(ext.__modelSignature([{ id: 'qwen-a', context_length: 1048576 }]), ext.__modelSignature([{ id: 'qwen-a', context_length: 524288 }]),
+                'the same model reloaded with another window must trigger a refresh');
         } finally {
             globalThis.fetch = originalFetch;
             fakeVscode.workspace.getConfiguration = originalGetConfiguration;
@@ -1288,42 +1290,19 @@ function makeStateStore() {
         }
     });
 
-    await test('a model switch updates an auto-filled context window, but a manual value stays', async () => {
-        const originalFetch = globalThis.fetch;
-        const originalGetConfiguration = fakeVscode.workspace.getConfiguration;
-        const store = makeStateStore();
-        ext.__setStateStore(store);
-        cfgValues = {};
-        let window = 1048576;
-        fakeVscode.workspace.getConfiguration = () => ({ get: (key, def) => cfgValues[key] === undefined ? def : cfgValues[key], update: (key, value) => { cfgValues[key] = value; return Promise.resolve(); } });
-        globalThis.fetch = async url => {
-            const u = String(url);
-            if (u.endsWith('/models'))
-                return { ok: true, json: async () => ({ data: [{ id: 'qwen-a', status: 'loaded', context_length: window }] }) };
-            return { ok: false, status: 404, json: async () => ({}) };
-        };
-        const list = async () => {
-            const rows = await new ext.StrataChatProvider().provideLanguageModelChatInformation({ silent: true }, { isCancellationRequested: false });
-            await ext.__contextWindowAutoFillPromise();
-            return rows.find(m => m.id === 'qwen-a').maxContextWindowTokens;
-        };
+    await test('a window an earlier version wrote is taken out of the settings, a typed one stays', async () => {
         try {
-            assert.strictEqual(await list(), 1048576);
-            assert.strictEqual(cfgValues.contextWindow, 1048576, 'the first model window is written into the setting');
-            window = 524288;
-            ext.__resetPickerProbeCache();
-            assert.strictEqual(await list(), 524288, 'the written value must not pin the old model window');
-            assert.strictEqual(cfgValues.contextWindow, 524288, 'the setting follows the new model');
-            cfgValues.contextWindow = 100000;
-            window = 262144;
-            ext.__resetPickerProbeCache();
-            assert.strictEqual(await list(), 100000, 'a number the user typed is manual and wins');
-            assert.strictEqual(cfgValues.contextWindow, 100000, 'and is never overwritten');
+            for (const [setting, after] of [[1048576, undefined], [100000, 100000]]) {
+                const store = makeStateStore();
+                store.map['strata.contextWindow.autofill'] = 1048576;
+                ext.__setStateStore(store);
+                cfgValues = { contextWindow: setting };
+                await ext.__clearAutoFilledContextWindow();
+                assert.strictEqual(cfgValues.contextWindow, after);
+                assert.strictEqual(store.map['strata.contextWindow.autofill'], undefined);
+            }
         } finally {
-            globalThis.fetch = originalFetch;
-            fakeVscode.workspace.getConfiguration = originalGetConfiguration;
             ext.__setStateStore(null);
-            ext.__resetPickerProbeCache();
             cfgValues = {};
         }
     });
@@ -1505,7 +1484,6 @@ function makeStateStore() {
         try {
             const rows = await new ext.StrataChatProvider().provideLanguageModelChatInformation({ silent: true }, { isCancellationRequested: false });
             assert.strictEqual(rows.find(m => m.id === 'qwen-a').maxContextWindowTokens, 126000, 'the manual window still wins');
-            await ext.__contextWindowAutoFillPromise();
             assert.deepStrictEqual(writes, [], 'detection must not touch a manual strata.contextWindow');
         } finally {
             globalThis.fetch = originalFetch;
@@ -1516,12 +1494,12 @@ function makeStateStore() {
         }
     });
 
-    await test('a silent server never auto-fills the 32768 fallback', async () => {
+    await test('a silent server never reports the 32768 fallback as detected', async () => {
         assert.strictEqual(ext.__listedModelWindow([]), 0);
         assert.strictEqual(ext.__listedModelWindow([{ id: 'a', context_length: 8192 }, { id: 'b', meta: { n_ctx: 4096 } }]), 8192);
         const limits = ext.detectModelLimits({}, null, { contextWindow: 0 }, null, 0);
         assert.strictEqual(limits.context, 32768, 'the fallback still answers the picker');
-        assert.strictEqual(limits.detected, 0, 'but nothing was measured, so nothing may be written back');
+        assert.strictEqual(limits.detected, 0, 'but nothing was measured');
     });
 
     await test('renaming a computer in settings updates the Cluster: All row right away', async () => {
@@ -1929,13 +1907,13 @@ function makeStateStore() {
         // A JSON/CSV tool result arrives as a DataPart; sending the object would be rejected.
         const json = ext.toOpenAIMessages([
             { role: 2, content: [new ToolCallPart('c2', 'run', {})] },
-            { role: 1, content: [new ToolResultPart('c2', [new DataPart('application/json', Buffer.from('{"ok":true}'))])] },
+            { role: 1, content: [new ToolResultPart('c2', [new DataPart(Buffer.from('{"ok":true}'), 'application/json')])] },
         ]);
         assert.strictEqual(json[1].content, '{"ok":true}');
         // Images inside a tool result are dropped rather than sent to a server that cannot take them.
         const img = ext.toOpenAIMessages([
             { role: 2, content: [new ToolCallPart('c3', 'run', {})] },
-            { role: 1, content: [new ToolResultPart('c3', [new TextPart('a chart'), new DataPart('image/png', new Uint8Array([1, 2]))])] },
+            { role: 1, content: [new ToolResultPart('c3', [new TextPart('a chart'), new DataPart(new Uint8Array([1, 2]), 'image/png')])] },
         ]);
         assert.strictEqual(img[1].content, 'a chart');
     });
@@ -1954,7 +1932,7 @@ function makeStateStore() {
         assert.deepStrictEqual(stripped, [{ role: 'user', content: 'first\n\nsecond' }]);
         // The same merge applies when an image part keeps the content in list form.
         const merged = ext.toOpenAIMessages([
-            { role: 2, content: [new TextPart('a'), new DataPart('image/png', new Uint8Array([1]))] },
+            { role: 2, content: [new TextPart('a'), new DataPart(new Uint8Array([1]), 'image/png')] },
             { role: 2, content: [new TextPart('b')] },
         ], { stripToolTraces: true });
         assert.strictEqual(merged.length, 1);
@@ -2084,9 +2062,33 @@ function makeStateStore() {
         const counted = await provider.provideTokenCount({}, code);
         assert.ok(counted >= 15, `code must cost more than length/4 (${counted} for ${code.length} chars)`);
         assert.strictEqual(await provider.provideTokenCount({}, { content: [{ type: 'image', url: 'data:image/png;base64,AAA' }] }), 800);
-        assert.strictEqual(await provider.provideTokenCount({}, { content: [new TextPart('hello world'), new DataPart('image/png', new Uint8Array([1, 2, 3]))] }), 804);
+        assert.strictEqual(await provider.provideTokenCount({}, { content: [new TextPart('hello world'),         new DataPart(new Uint8Array([1, 2, 3]), 'image/png')] }), 804);
         assert.strictEqual(await provider.provideTokenCount({}, ''), 0);
     });
+
+            await test('token counts include tool calls and tool results', async () => {
+                const provider = new ext.StrataChatProvider();
+                assert.ok(await provider.provideTokenCount({}, { content: [new ToolCallPart('c1', 'read_file', { path: 'a.txt' })] }) > 5);
+                const result = new ToolResultPart('c1', [new TextPart('hello world'), new DataPart(Buffer.from('hello world'), 'text/plain')]);
+                assert.strictEqual(await provider.provideTokenCount({}, { content: [result] }), 8);
+            });
+
+            await test('server usage is passed to the host as a "usage" data part', async () => {
+                const usage = { prompt_tokens: 1200, completion_tokens: 30, total_tokens: 1230, prompt_tokens_details: { cached_tokens: 1000 } };
+                const text = 'data: {"choices":[{"delta":{"content":"hi"},"finish_reason":"stop"}]}';
+                // Its own chunk (include_usage) and on the finish chunk (Strata without the option).
+                for (const lines of [
+                    [text, `data: ${JSON.stringify({ choices: [], usage })}`, 'data: [DONE]'],
+                    [`${text.slice(0, -1)},"usage":${JSON.stringify(usage)}}`, 'data: [DONE]'],
+                ]) {
+                    const reports = await collect(lines);
+                    const parts = reports.filter(r => r instanceof DataPart);
+                    assert.strictEqual(parts.length, 1);
+                    assert.strictEqual(parts[0].mimeType, 'usage');
+                    assert.deepStrictEqual(JSON.parse(Buffer.from(parts[0].data).toString()), usage);
+                }
+                assert.ok(!(await collect([text, 'data: [DONE]'])).some(r => r instanceof DataPart));
+            });
 
     await test('a server key saved in SecretStorage is used, and an inline key still wins', async () => {
         // A fake SecretStorage: plain map, same async surface as VS Code's.
@@ -2774,12 +2776,13 @@ function makeStateStore() {
         fs.writeFileSync(path.join(root, 'main.js'), 'function add(a,b){ return a-b }\n');
         const originalFetch = globalThis.fetch;
         const bodies = [];
+        const sse = lines => ({ ok: true, headers: { get: () => 'text/event-stream' }, body: sseBody(lines) });
         globalThis.fetch = async (url, init) => {
             const body = JSON.parse(init.body);
             bodies.push(body);
             if (bodies.length === 1)
-                return { ok: true, json: async () => ({ choices: [{ finish_reason: 'tool_calls', message: { content: '', tool_calls: [{ id: 'c1', type: 'function', function: { name: 'read_file', arguments: '{"path":"main.js"}' } }] } }] }) };
-            return { ok: true, json: async () => ({ choices: [{ finish_reason: 'stop', message: { content: 'add() subtracts: main.js line 1.' } }] }) };
+                return sse(['data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"c1","function":{"name":"read_file","arguments":"{\\"path\\":\\"main.js\\"}"}}]},"finish_reason":"tool_calls"}]}', 'data: [DONE]']);
+            return sse(['data: {"choices":[{"delta":{"content":"add() subtracts: main.js line 1."},"finish_reason":"stop"}]}', 'data: [DONE]']);
         };
         try {
             const role = { role: 'pc2', label: 'PC2', systemPrompt: 'x', computer: true, servers: [{ baseUrl: 'http://pc2:47831/v1', apiKey: '' }] };
@@ -2788,6 +2791,7 @@ function makeStateStore() {
             assert.strictEqual(r.text, 'add() subtracts: main.js line 1.');
             assert.strictEqual(r.toolCalls, 1);
             assert.strictEqual(bodies.length, 2);
+            assert.strictEqual(bodies[0].stream, true, 'a reply that takes hours must stream');
             assert.ok(bodies[0].tools && bodies[0].tools.some(t => t.function.name === 'read_file'), 'tools are offered');
             const toolMsg = bodies[1].messages.find(m => m.role === 'tool');
             assert.ok(toolMsg && toolMsg.content.includes('1: function add'), 'the file text went back to the model: ' + JSON.stringify(toolMsg));
@@ -3844,9 +3848,12 @@ function makeStateStore() {
                 }
                 assert.ok(/no computers configured for this role/.test(msg), JSON.stringify(servers) + ' -> ' + msg);
             }
+            ext.__setResponseHeaderTimeout(60000);
             const base = ext.__clusterHeaderDeadline(0);
             const mid = ext.__clusterHeaderDeadline(4000);
             const huge = ext.__clusterHeaderDeadline(1e9);
+            ext.__setResponseHeaderTimeout(0);
+            assert.strictEqual(ext.__clusterHeaderDeadline(4000), 0, 'no limit by default, whatever the prompt size');
             assert.ok(Number.isFinite(base) && base > 0, 'a finite base deadline: ' + base);
             assert.ok(mid > base, 'a bigger prompt gets more prefill time: ' + base + ' -> ' + mid);
             assert.strictEqual(huge, 600000, 'and the formula is capped at 10 min per computer: ' + huge);
@@ -7016,7 +7023,35 @@ function makeStateStore() {
         fs.rmSync(dir, { recursive: true, force: true });
     });
 
-    await test('the thirteen workspace tools are registered and gated correctly', async () => {
+    await test('edit file replaces unique text only, search project ranks, web search parses results', async () => {
+        const wt = require(path.join(__dirname, '..', 'workspace-tools.js'));
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'strata-new-tools-'));
+        try {
+            fs.writeFileSync(path.join(dir, 'a.js'), 'const one = 1;\r\nconst two = 2;\r\n');
+            fs.writeFileSync(path.join(dir, 'b.js'), 'function parseInvoice() {}\n// invoice totals\n');
+            fs.writeFileSync(path.join(dir, 'package.json'), '{}');
+            const ok = wt.editFile([dir], { path: 'a.js', edits: [{ oldText: 'const one = 1;\nconst two', newText: 'const one = "$&";\nconst two' }] });
+            assert.strictEqual(ok.count, 1);
+            assert.strictEqual(fs.readFileSync(path.join(dir, 'a.js'), 'utf8'), 'const one = "$&";\r\nconst two = 2;\r\n');
+            // One failing edit must leave the file as it was.
+            for (const bad of [{ oldText: 'missing', newText: '' }, { oldText: 'const ', newText: '' }]) {
+                assert.ok(wt.editFile([dir], { path: 'a.js', edits: [{ oldText: 'two = 2', newText: 'two = 3' }, bad] }).error);
+                assert.ok(fs.readFileSync(path.join(dir, 'a.js'), 'utf8').includes('two = 2'));
+            }
+            assert.ok(wt.editFile([dir], { path: 'package.json', edits: [{ oldText: '{}', newText: '[]' }] }).error);
+            assert.match(wt.searchProject([dir], { query: 'where is the invoice parsed' }), /^b\.js:1-/);
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+        const html = '<a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.com%2Fdoc&amp;rut=1">A &amp; B</a>'
+            + '<a class="result__snippet" href="x">Some <b>text</b></a>';
+        assert.deepStrictEqual(wt.parseWebResults(html), [{ title: 'A & B', url: 'https://example.com/doc', snippet: 'Some text' }]);
+        const never = () => { throw new Error('must not be called'); };
+        assert.match(await wt.webSearch({ query: 'sk-abcdefghijklmnopqrstuvwx' }, never), /secret/);
+        assert.match(await wt.webSearch({ query: 'x' }, async () => ({ status: 202, text: async () => 'anomaly' })), /limited/);
+    });
+
+    await test('the sixteen workspace tools are registered and gated correctly', async () => {
         const token = { isCancellationRequested: false, onCancellationRequested: () => ({ dispose() {} }) };
         const context = {
             subscriptions: [],
@@ -7038,8 +7073,8 @@ function makeStateStore() {
         try {
             cfgValues = { baseUrl: 'http://wt:47831/v1', apiKey: '', endpoints: [], endpointUrls: [], failover: true, clusterRoles: [], clusterRoleLines: [], clusterAuto: 'auto', clusterParallel: 3 };
             await ext.activate(context);
-            // All thirteen tools (read/search set + M365 workspace set) are registered.
-            assert.strictEqual(ext.__WORKSPACE_TOOLS.length, 13, 'the tool list must name thirteen tools');
+            // All sixteen tools (read/search set + M365 workspace set) are registered.
+            assert.strictEqual(ext.__WORKSPACE_TOOLS.length, 16, 'the tool list must name sixteen tools');
             for (const name of ext.__WORKSPACE_TOOLS)
                 assert.ok(registeredTools[name], `${name} must be registered by activate()`);
             // read tools work without the setting
